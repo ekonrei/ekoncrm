@@ -1390,6 +1390,62 @@ canvas.net{position:absolute;inset:0;z-index:-1;pointer-events:none;-webkit-mask
 .ov-now{color:var(--accent);font-weight:600;}
 .ov-ok{color:#047857;font-weight:600;font-size:13px;}
 .anchor-t{display:block;position:relative;top:-90px;height:0;}
+/* ===== Power dialer (pd-) ===== */
+.pd .glow.a{top:-240px;left:-220px;}
+.pd .glow.b{bottom:-200px;right:-160px;}
+.pd-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:64px;align-items:center;}
+@media(max-width:980px){.pd-grid{grid-template-columns:1fr;gap:44px;}}
+.pd-feats{list-style:none;display:grid;gap:22px;margin-top:34px;}
+.pd-feats li{display:grid;grid-template-columns:40px 1fr;gap:16px;align-items:start;}
+.pd-n{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-family:var(--mono);font-size:13px;font-weight:700;color:var(--accent-2);background:rgba(76,141,255,.1);border:1px solid var(--nline-2);}
+.pd-feats h3{font-family:var(--display);font-size:20px;font-weight:700;letter-spacing:-.01em;color:#fff;line-height:1.2;}
+.pd-feats p{font-size:15px;color:var(--ntext-2);margin-top:4px;line-height:1.55;}
+.pd-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px;}
+.pd-app{background:linear-gradient(180deg,var(--night-3),var(--night-2));border:1px solid var(--nline-2);border-radius:20px;box-shadow:0 40px 90px -30px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.02) inset;overflow:hidden;}
+.pd-bar{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--nline);}
+.pd-bar b{font-family:var(--display);font-size:15px;color:#fff;font-weight:700;}
+.pd-bar small{display:block;font-size:11.5px;color:var(--ntext-3);}
+.pd-ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--accent);color:#fff;flex:none;}
+.pd-q{margin-left:auto;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--ntext-2);white-space:nowrap;}
+.pd-q em{font-style:normal;color:#fff;}
+.pd-body{padding:16px;display:grid;gap:10px;}
+.pd-line{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.025);border:1px solid var(--nline);transition:border-color .35s,background .35s,opacity .35s;}
+.pd-line .pd-l{font-family:var(--mono);font-size:10px;color:var(--ntext-3);letter-spacing:.1em;}
+.pd-line b{display:block;font-size:14px;color:var(--ntext);font-weight:600;}
+.pd-line small{display:block;font-family:var(--mono);font-size:11.5px;color:var(--ntext-3);}
+.pd-st{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:100px;color:var(--ntext-3);border:1px solid var(--nline-2);white-space:nowrap;}
+.pd-st::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;}
+.pd-line[data-s="ring"] .pd-st{color:#9CC0FF;border-color:rgba(76,141,255,.4);}
+.pd-line[data-s="ring"] .pd-st::before{animation:ping 1.2s infinite;}
+.pd-line[data-s="live"]{border-color:rgba(52,211,153,.55);background:rgba(16,185,129,.08);}
+.pd-line[data-s="live"] .pd-st{color:var(--ok-2);border-color:rgba(52,211,153,.4);}
+.pd-line[data-s="drop"]{opacity:.5;}
+.pd-line[data-s="vm"] .pd-st{color:#F5B54A;border-color:rgba(245,165,36,.35);}
+.pd-line[data-s="vm"]{opacity:.6;}
+.pd-chips{display:grid;gap:8px;padding:0 16px 16px;}
+.pd-chip{display:flex;gap:10px;align-items:flex-start;padding:11px 13px;border-radius:12px;border:1px dashed var(--nline-2);font-size:12.5px;color:var(--ntext-2);line-height:1.45;transition:opacity .4s,border-color .4s;}
+.pd-chip svg{flex:none;margin-top:1px;color:var(--accent-2);}
+.pd-chip b{color:#fff;font-weight:600;}
+.pd-chip.dim{opacity:.35;}
+.pd-chip.hot{border-style:solid;border-color:rgba(76,141,255,.45);}
+.pd-call{display:flex;align-items:center;gap:12px;margin:0 16px 16px;padding:14px 16px;border-radius:14px;background:linear-gradient(90deg,var(--accent-d),var(--accent));color:#fff;transition:opacity .4s,transform .4s var(--ease);}
+.pd-call.idle{opacity:.25;transform:translateY(4px);}
+.pd-call b{font-size:14px;display:block;}
+.pd-call small{font-size:11.5px;opacity:.85;}
+.pd-ph{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--ok);flex:none;}
+.pd-eq{margin-left:auto;display:flex;gap:3px;align-items:center;height:18px;}
+.pd-eq i{width:3px;height:100%;border-radius:2px;background:#fff;opacity:.9;animation:pdEq 1s ease-in-out infinite;}
+.pd-eq i:nth-child(2){animation-delay:.2s}.pd-eq i:nth-child(3){animation-delay:.4s}.pd-eq i:nth-child(4){animation-delay:.1s}
+.pd-call.idle .pd-eq i{animation:none;height:30%;}
+@keyframes pdEq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+.pd-note{font-size:11.5px;color:var(--ntext-3);text-align:center;margin-top:12px;}
+.pd-safe{margin-top:56px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;}
+@media(max-width:980px){.pd-safe{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:520px){.pd-safe{grid-template-columns:1fr;}}
+.pd-s{padding:16px 18px;border-radius:14px;border:1px solid var(--nline);background:rgba(255,255,255,.02);}
+.pd-s b{display:block;font-size:14px;color:#fff;font-weight:600;}
+.pd-s span{display:block;font-size:13px;color:var(--ntext-2);margin-top:4px;line-height:1.5;}
+@media(max-width:520px){.pd-line{grid-template-columns:1fr auto;}.pd-line .pd-l{display:none;}.pd-q{display:none;}}
 </style>
 </head>
 <body>
@@ -1579,6 +1635,60 @@ canvas.net{position:absolute;inset:0;z-index:-1;pointer-events:none;-webkit-mask
       <div class="w3 rv d0"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></i><b>Built for wholesalers</b><span>Not a blank CRM you have to build yourself.</span></div><div class="w3 rv d1"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.6 5.6L3 18v3h3l6.1-6.1a4 4 0 0 0 5.6-5.6l-2.4 2.4-2.8-2.8z"/></svg></i><b>Done for you</b><span>Pipelines, automations and workflows already configured.</span></div><div class="w3 rv d2"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg></i><b>Built to scale</b><span>Start solo. Add team systems and AI when you need them.</span></div>
     </div>
     <p class="why3-f rv">Powered by GoHighLevel. Built into a wholesale operating system by EKON.</p>
+  </div>
+</section>
+
+<section class="night grid sec pd" id="power-dialer">
+  <div class="glow a"></div><div class="glow b"></div>
+  <div class="wrap">
+    <div class="pd-grid">
+      <div>
+        <span class="stag soon rv">Power Dialer · Coming soon</span>
+        <h2 class="h2 rv d1" style="margin-top:18px;">Dial three sellers.<br><em>Talk to the one who picks up.</em></h2>
+        <p class="lede rv d2" style="margin-top:18px;">The EKON Power Dialer works your call list three lines at a time, right inside EKON CRM. You only hear a seller once one answers.</p>
+        <ul class="pd-feats">
+          <li class="rv d1"><span class="pd-n">01</span><div><h3>Triple-line dialing</h3><p>EKON rings three owners at once. The first live answer goes straight to you, and the other two lines are released before they pick up.</p></div></li>
+          <li class="rv d2"><span class="pd-n">02</span><div><h3>Local caller ID</h3><p>EKON picks the number in your pool that best matches the owner's area code, so you show up as a local call.</p></div></li>
+          <li class="rv d3"><span class="pd-n">03</span><div><h3>Seller memory</h3><p>Calling a seller back? EKON uses the same number you called them from last time, so they recognize you.</p></div></li>
+        </ul>
+        <div class="pd-cta rv d3">
+          <a href="https://calendly.com/ekonrei/ekoncrm" target="_blank" rel="noopener" class="btn btn-p">Get early access <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+
+      <div class="rv d2">
+        <div class="pd-app" id="pdApp" aria-hidden="true">
+          <div class="pd-bar">
+            <span class="pd-ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
+            <div><b>EKON Power Dialer</b><small>3 lines · first live answer connects</small></div>
+            <span class="pd-q">List <em>Absentee · TX</em> · <em id="pdLeft">212</em> left</span>
+          </div>
+          <div class="pd-body" id="pdLines">
+            <div class="pd-line" data-s="ring"><span class="pd-l">L1</span><div><b></b><small></small></div><span class="pd-st">Ringing</span></div>
+            <div class="pd-line" data-s="ring"><span class="pd-l">L2</span><div><b></b><small></small></div><span class="pd-st">Ringing</span></div>
+            <div class="pd-line" data-s="ring"><span class="pd-l">L3</span><div><b></b><small></small></div><span class="pd-st">Ringing</span></div>
+          </div>
+          <div class="pd-chips">
+            <div class="pd-chip" id="pdArea"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span></span></div>
+            <div class="pd-chip dim" id="pdMem"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg><span></span></div>
+          </div>
+          <div class="pd-call idle" id="pdCall">
+            <span class="pd-ph"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
+            <div><b id="pdWho">Dialing…</b><small id="pdSub">Waiting for a live answer</small></div>
+            <span class="pd-eq"><i></i><i></i><i></i><i></i></span>
+          </div>
+        </div>
+        <p class="pd-note">Illustration with made-up sellers and numbers. Nothing is dialed.</p>
+      </div>
+    </div>
+
+    <div class="pd-safe">
+      <div class="pd-s rv"><b>Calling-hour windows</b><span>Calls only go out during allowed hours in the seller's own time zone.</span></div>
+      <div class="pd-s rv d1"><b>DNC checks</b><span>Numbers on your do-not-call list or opted out are skipped before dialing.</span></div>
+      <div class="pd-s rv d2"><b>Abandoned-call cap</b><span>Drops back to fewer lines automatically if too many answered calls go unconnected.</span></div>
+      <div class="pd-s rv d3"><b>Logged to the contact</b><span>Every attempt, outcome and recording lands on the seller's record in EKON CRM.</span></div>
+    </div>
+    <p class="fine" style="text-align:center;">The Power Dialer is in development and not live yet. You're responsible for following calling laws in the states you call.</p>
   </div>
 </section>
 
@@ -2329,6 +2439,46 @@ document.querySelectorAll('[data-viz]').forEach(el=>vo.observe(el));
 <script>var d=document,w="https://www.makeform.ai/widgets/embed.js",v=function(){"undefined"!=typeof MakeForm?(MakeForm.loadEmbeds&&MakeForm.loadEmbeds(),MakeForm.loadPopups&&MakeForm.loadPopups(),MakeForm.loadSliders&&MakeForm.loadSliders()):d.querySelectorAll("iframe[data-makeform-src]:not([src])").forEach((function(e){e.src=e.dataset.makeformSrc}))};if("undefined"!=typeof MakeForm)v();else if(d.querySelector('script[src="'+w+'"]')==null){var s=d.createElement("script");s.src=w,s.onload=v,s.onerror=v,d.body.appendChild(s);}
 // fallback: if the widget did not load, open the form directly in a new tab
 document.querySelectorAll('.makeform-popup-trigger').forEach(function(b){b.addEventListener('click',function(){setTimeout(function(){if("undefined"==typeof MakeForm)window.open("https://makeform.ai/e/shXT2D1r","_blank","noopener");},400);});});
+</script>
+<script>
+/* Power dialer illustration: made-up data, nothing is dialed */
+(function(){
+  const app=document.getElementById('pdApp');if(!app)return;
+  const lines=[...app.querySelectorAll('.pd-line')],area=document.querySelector('#pdArea span'),mem=document.getElementById('pdMem'),memT=mem.querySelector('span'),
+    call=document.getElementById('pdCall'),who=document.getElementById('pdWho'),sub=document.getElementById('pdSub'),left=document.getElementById('pdLeft');
+  const rounds=[
+    {s:[['M. Alvarez','(512) 555-0148'],['T. Nguyen','(737) 555-0192'],['R. Booker','(512) 555-0117']],win:1,code:'737',back:false,out:['vm','live','drop']},
+    {s:[['L. Fischer','(214) 555-0163'],['D. Okafor','(469) 555-0125'],['S. Patel','(972) 555-0176']],win:0,code:'214',back:true,out:['live','drop','drop']},
+    {s:[['J. Romero','(713) 555-0139'],['K. Whitley','(281) 555-0184'],['A. Haddad','(832) 555-0101']],win:2,code:'832',back:false,out:['drop','vm','live']}
+  ];
+  const lab={ring:'Ringing',live:'Connected',drop:'Released',vm:'Voicemail · skipped'};
+  const set=(el,s)=>{el.dataset.s=s;el.querySelector('.pd-st').textContent=lab[s];};
+  const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let vis=false,i=0,n=212,busy=false;
+  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+  function stage(r){
+    r.s.forEach((p,j)=>{lines[j].querySelector('b').textContent=p[0];lines[j].querySelector('small').textContent=p[1];set(lines[j],'ring');});
+    area.innerHTML='Calling from your <b>'+r.code+'</b> number to match the owner\'s area code';
+    mem.classList.add('dim');memT.textContent='Seller memory: checking past calls…';
+    call.classList.add('idle');who.textContent='Dialing 3 lines…';sub.textContent='Waiting for a live answer';
+  }
+  function finish(r){
+    r.out.forEach((o,j)=>set(lines[j],o));
+    const w=r.s[r.win];
+    if(r.back){mem.classList.remove('dim');mem.classList.add('hot');memT.innerHTML='<b>Seller memory:</b> same number you called '+w[0]+' from on Tuesday';}
+    else{memT.textContent='Seller memory: first call to this seller';}
+    call.classList.remove('idle');who.textContent='Connected to '+w[0];sub.textContent=r.back?'Callback from the number they know':'Local number matched to '+r.code;
+    n-=3;left.textContent=n;
+  }
+  async function loop(){
+    if(busy)return;busy=true;
+    while(vis){const r=rounds[i%rounds.length];stage(r);await sleep(2300);if(!vis)break;finish(r);await sleep(3800);mem.classList.remove('hot');i++;}
+    busy=false;
+  }
+  stage(rounds[0]);finish(rounds[0]);
+  if(reduce||!('IntersectionObserver' in window))return;
+  new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)loop();},{threshold:.25}).observe(app);
+})();
 </script>
 </body>
 </html>
