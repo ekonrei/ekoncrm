@@ -328,6 +328,16 @@ body{display:flex;flex-direction:column;min-height:100vh;background:var(--night)
 @media not all{.dst{opacity:1;transform:none;}.ck svg path{stroke-dashoffset:0;}}
 .dfoot{text-align:center;padding:22px;font-size:12.5px;color:var(--ntext-3);}
 </style>
+<style id="calm">
+/* Calm mode: no entrance animations, count-ups, loops or loading effects. Content shows instantly. */
+html{scroll-behavior:auto!important;}
+.rv,.fx,.rv.on,.fx.on{opacity:1!important;transform:none!important;transition:none!important;}
+*,*::before,*::after{animation:none!important;}
+.progress,canvas.net{display:none!important;}
+.split .wi,.dst,.nur-r{opacity:1!important;transform:none!important;}
+.ck svg path,.wl .ok path{stroke-dashoffset:0!important;}
+.ck-r::before,.ck-r::after{display:none!important;}
+</style>
 </head>
 <body>
 
@@ -354,7 +364,7 @@ const nav=document.getElementById('nav');
 const setNav=()=>{if(nav)nav.classList.toggle('solid',scrollY>20);};setNav();
 addEventListener('scroll',setNav,{passive:true});
 function toggleSheet(){const s=document.getElementById('sheet');s.classList.toggle('open');document.body.style.overflow=s.classList.contains('open')?'hidden':'';}
-const RM=false; // animations always on (system 'reduce motion' setting intentionally not applied)
+const RM=true; // animations always on (system 'reduce motion' setting intentionally not applied)
 // LITE = phones/tablets: keep the look, drop the most expensive effects
 const LITE=matchMedia('(max-width:760px),(pointer:coarse)').matches;document.documentElement.classList.toggle('lite',LITE);
 // pause every CSS animation in sections that are off-screen (big battery + scroll-smoothness win)
