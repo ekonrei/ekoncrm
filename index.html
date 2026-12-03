@@ -8,6 +8,10 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'AW-18386871033');
+  /* Conversion tracking. Paste the label from Google Ads > Goals > Conversions (the part after "AW-18386871033/") to count these as conversions. */
+  window.EKON_CONV={demoClick:'',demoBooked:''};
+  window.ekonConv=function(name,params){try{gtag('event',name,params||{});var l=EKON_CONV[name==='book_demo_click'?'demoClick':name==='demo_booked'?'demoBooked':''];if(l)gtag('event','conversion',{send_to:'AW-18386871033/'+l});}catch(e){}};
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="calendly.com"]');if(a)ekonConv('book_demo_click',{page_path:location.pathname,link_text:(a.textContent||'').trim().slice(0,60)});},true);
 </script>
 
 <!-- Rewardful affiliate tracking -->
@@ -19,11 +23,20 @@
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
 
-<title>EKON CRM – CRM Built for Real Estate Wholesalers</title>
-<meta name="description" content="EKON CRM is the all-in-one wholesale real estate CRM: seller marketing, leads, Acquisitions, Follow Up, Dispositions and buyers — already built for wholesalers. $125/month, no setup fee.">
+<title>EKON CRM – CRM and SMS Blaster Built for Real Estate Wholesalers</title>
+<meta name="description" content="EKON CRM is the all-in-one wholesale real estate CRM with Send Blast, a built-in SMS blaster for cold texting sellers: list cleaning, number rotation and opt-out protection. Seller marketing, Acquisitions, Follow Up, Dispositions and buyers. $125/month, no setup fee.">
 <meta property="og:title" content="EKON CRM – The operating system for wholesale real estate">
 <meta property="og:description" content="Seller marketing, leads, Acquisitions, Follow Up, Dispositions and buyers — already built for wholesalers. $125/month, no setup fee.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://ekoncrm.com/">
+<meta property="og:site_name" content="EKON CRM">
+<meta property="og:image" content="https://ekoncrm.com/img/og-ekon.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="EKON CRM, the wholesale real estate CRM with Send Blast">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ekoncrm.com/img/og-ekon.jpg">
+<link rel="canonical" href="https://ekoncrm.com/">
 <meta name="theme-color" content="#050A14">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -272,7 +285,7 @@ canvas.net{position:absolute;inset:0;z-index:-1;pointer-events:none;-webkit-mask
 .hero .glow.b{top:300px;right:-160px;}
 .hero-copy{text-align:center;display:grid;justify-items:center;gap:22px;}
 .pillrow{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:100px;background:rgba(255,255,255,.04);border:1px solid var(--nline-2);font-size:13px;color:var(--ntext-2);}
-.hero-ai{transition:border-color .2s,background .2s;}.hero-ai:hover{border-color:var(--accent-2);background:rgba(76,141,255,.08);color:#fff;}
+.hero-ai{transition:border-color .2s,background .2s;}.hero-sb{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(16,185,129,.16);color:var(--ok-2);}.hero-ai:hover{border-color:var(--accent-2);background:rgba(76,141,255,.08);color:#fff;}
 .hero-lgs{display:inline-flex;}.hero-lgs i{width:22px;height:22px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;border:2px solid var(--night);margin-left:-6px;}.hero-lgs i:first-child{margin-left:0;}.hero-lgs svg{width:12px;height:12px;}
 @media(max-width:560px){.hero-ai{font-size:12px;gap:8px;}}
 .pillrow b{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--accent);padding:5px 9px;border-radius:100px;font-weight:700;}
@@ -446,7 +459,7 @@ canvas.net{position:absolute;inset:0;z-index:-1;pointer-events:none;-webkit-mask
 @media(max-width:520px){.op-list{grid-template-columns:1fr;}}
 
 /* ===== PLANS PREVIEW ===== */
-.pp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:52px;}
+.pp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:52px;max-width:860px;margin-inline:auto;}
 @media(max-width:940px){.pp{grid-template-columns:1fr;max-width:520px;margin-inline:auto;}}
 .pc{position:relative;display:flex;flex-direction:column;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:30px;transition:transform .4s var(--ease),box-shadow .4s;}
 .pc:hover{transform:translateY(-5px);box-shadow:0 30px 60px -36px rgba(8,16,31,.4);}
@@ -801,7 +814,7 @@ body{animation:none!important;}
   <div class="aur x"></div><div class="glow a"></div><div class="glow b"></div>
   <div class="wrap">
     <div class="hero-copy">
-      <a href="#connect-ai" class="pillrow rv hero-ai"><b>New</b><span class="hero-lgs" aria-hidden="true"><i><svg><use href="#lg-muse"/></svg></i><i><svg><use href="#lg-claude"/></svg></i><i><svg><use href="#lg-grok"/></svg></i></span>Connect Muse, Claude or Grok to your CRM <span aria-hidden="true">→</span></a>
+      <a href="#send-blast" class="pillrow rv hero-ai"><b>New</b><span class="hero-sb" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>Send Blast: text thousands of sellers, safely <span aria-hidden="true">→</span></a>
       <h1 class="rv d1" data-split>Run the entire wholesale business <em>from one system.</em></h1>
       <p class="lede rv d2">Seller marketing, leads, Acquisitions, Follow Up, Dispositions and buyers — already built for wholesalers.</p>
       <div class="hero-cta rv d3">
@@ -1626,9 +1639,8 @@ addEventListener('DOMContentLoaded',function(){
   <div class="wrap">
     <div class="head ctr"><span class="kicker rv">Pricing</span><h2 class="h2 rv d1">Simple to start. <em>Room to grow.</em></h2></div>
     <div class="pp">
-      <a class="pc rv" href="plans.html"><div class="pc-k"><span>All-in-One Wholesale CRM</span></div><h3>EKON CRM</h3><p>Run seller marketing, leads, offers, Follow Up, contracts and buyers from one system.</p><div class="pc-p"><b data-cu>$125</b><span>/mo · no setup fee</span></div><div class="pc-tag">See plan details →</div></a>
+      <a class="pc rv" href="plans.html"><div class="pc-k"><span>All-in-One Wholesale CRM</span></div><h3>EKON CRM</h3><p>Run seller marketing, leads, offers, Follow Up, contracts and buyers from one system. Includes <b style="color:var(--ink)">Send Blast</b> and <b style="color:var(--ink)">Connect your AI</b>.</p><div class="pc-p"><b data-cu>$125</b><span>/mo · no setup fee</span></div><div class="pc-tag">See plan details →</div></a>
       <a class="pc mid rv d1" href="https://calendly.com/ekonrei/ekoncrm" target="_blank" rel="noopener"><div class="pc-k"><span>Audit + done-for-you AI build</span></div><h3>AI Overhaul</h3><p>We audit your operation, map where AI fits, then build it for you.</p><div class="pc-p"><b class="pc-soon">Free consult</b></div><div class="pc-tag">Book free consultation →</div></a>
-      <a class="pc top rv d2" href="#connect-ai"><div class="pc-k"><span>Bring your own AI</span></div><h3>Connect your AI</h3><p>Connect Muse, Claude or Grok to your EKON CRM. Auto-pilot is in early access.</p><div class="pc-p"><b class="pc-soon">Included</b></div><div class="pc-tag">See how it works →</div></a>
     </div>
   </div>
 </section>
