@@ -1458,32 +1458,35 @@ addEventListener('DOMContentLoaded',function(){
 @media(max-width:480px){.pf-g div{padding:12px 10px;}.pf-g b{font-size:19px;}}
 </style>
   <div class="wrap">
-    <div class="head ctr"><span class="kicker rv">Profit calculator</span><h2 class="h2 rv d1">What could your texts <em>turn into?</em></h2><p class="lede rv d2" style="margin-inline:auto;">Move the sliders to match your market. Every number is an estimate you control, not a promise.</p></div>
+    <div class="head ctr"><span class="kicker rv">Cost calculator</span><h2 class="h2 rv d1">What will EKON <em>cost you?</em></h2><p class="lede rv d2" style="margin-inline:auto;">Move the sliders to match how much you text and call. Every line is shown, nothing hidden.</p></div>
     <div class="pf">
       <div class="pf-in rv">
-        <div class="pf-f"><label for="pfT">Sellers texted a month <output id="pfTo">10,000</output></label><input type="range" id="pfT" min="1000" max="50000" step="500" value="10000"><small>The size of the lists you blast each month.</small></div>
-        <div class="pf-f"><label for="pfR">Positive reply rate <output id="pfRo">2.0%</output></label><input type="range" id="pfR" min="0.5" max="5" step="0.1" value="2"><small>Sellers who reply interested in selling. Use your own numbers if you know them.</small></div>
-        <div class="pf-f"><label for="pfC">Positive replies that close <output id="pfCo">1.5%</output></label><input type="range" id="pfC" min="0.5" max="5" step="0.1" value="1.5"><small>How many interested sellers become a signed, assigned deal.</small></div>
-        <div class="pf-f"><label for="pfF">Average assignment fee <output id="pfFo">$8,000</output></label><input type="range" id="pfF" min="2000" max="30000" step="500" value="8000"><small>Recent EKON payouts ranged from $4,500 to $31,400.</small></div>
+        <div class="pf-f"><label for="pfT">Texts sent a month <output id="pfTo">10,000</output></label><input type="range" id="pfT" min="0" max="100000" step="500" value="10000"><small>Everything you send, including Send Blast and one-off texts.</small></div>
+        <div class="pf-f"><label for="pfS">Segments per text <output id="pfSo">1</output></label><input type="range" id="pfS" min="1" max="3" step="1" value="1"><small>A text up to 160 characters is 1 segment. Longer texts or emoji use more.</small></div>
+        <div class="pf-f"><label for="pfM">Call minutes a month <output id="pfMo">500</output></label><input type="range" id="pfM" min="0" max="5000" step="50" value="500"><small>Inbound and outbound minutes combined.</small></div>
       </div>
       <div class="pf-out rv d1" aria-live="polite">
-        <span class="pf-k">Estimated fees a month</span>
-        <div class="pf-big" id="pfFee">$24,000<span>/mo</span></div>
-        <div class="pf-g"><div><b id="pfPos">200</b><span>positive replies</span></div><div><b id="pfDeals">3.0</b><span>deals a month</span></div><div><b id="pfCost">$221</b><span>EKON + texting cost</span></div></div>
-        <div class="pf-roi">Return on what you spend: <b id="pfRoi">108x</b></div>
+        <span class="pf-k">Your estimated monthly bill</span>
+        <div class="pf-big" id="pfTot">$275<span>/mo</span></div>
+        <div class="pf-g pf-g4"><div><b>$125</b><span>EKON CRM plan</span></div><div><b id="pfSms">$96</b><span>Texts at <em data-rate="sms" style="font-style:normal">$0.0096</em>/segment</span></div><div><b id="pfCar">$46</b><span>Carrier fees, ~<em data-rate="carrier" style="font-style:normal">$0.0046</em>/segment</span></div><div><b id="pfCall">$8</b><span>Calls at <em data-rate="call" style="font-style:normal">$0.0166</em>/min</span></div></div>
+        <div class="pf-roi">All-in, that's about <b id="pfPer">$0.0275</b> per text sent.</div>
         <a href="checkout.html" class="btn btn-p">Start EKON CRM <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <p class="fine" style="color:var(--ntext-3);margin:0">Estimates only. Cost assumes one SMS segment per text at <span data-rate="sms">$0.0096</span> + ~<span data-rate="carrier">$0.0046</span> carrier fee (about $0.0142 a text), plus the $125 plan. Results depend on your lists, market, offers and follow up.</p>
+        <p class="fine" style="color:var(--ntext-3);margin:0">Estimate only. Email is included. Usage rates may change, and carrier fees are set by the phone carriers and vary by carrier and message type.</p>
       </div>
     </div>
   </div>
+<style>.pf-g4{grid-template-columns:repeat(2,1fr);}.pf-roi{display:block;}</style>
 <script>
-(function(){const $=id=>document.getElementById(id);const T=$('pfT');if(!T)return;const R=$('pfR'),C=$('pfC'),F=$('pfF');const m=n=>'$'+Math.round(n).toLocaleString('en-US');
+(function(){const $=id=>document.getElementById(id);const T=$('pfT');if(!T)return;const S=$('pfS'),M=$('pfM');
+const m=n=>'$'+(n<100?n.toFixed(2):Math.round(n).toLocaleString('en-US'));
 const fill=i=>i.style.setProperty('--p',((i.value-i.min)/(i.max-i.min)*100)+'%');
-const run=()=>{[T,R,C,F].forEach(fill);const t=+T.value,r=+R.value/100,c=+C.value/100,f=+F.value;const sms=0.0096+0.0046;
-const pos=t*r,deals=pos*c,fee=deals*f,cost=125+t*sms;
-$('pfTo').textContent=t.toLocaleString('en-US');$('pfRo').textContent=(+R.value).toFixed(1)+'%';$('pfCo').textContent=(+C.value).toFixed(1)+'%';$('pfFo').textContent=m(f);
-$('pfFee').firstChild.textContent=m(fee);$('pfPos').textContent=Math.round(pos).toLocaleString('en-US');$('pfDeals').textContent=deals.toFixed(1);$('pfCost').textContent=m(cost);$('pfRoi').textContent=(fee/cost>=10?Math.round(fee/cost):(fee/cost).toFixed(1))+'x';};
-[T,R,C,F].forEach(i=>i.addEventListener('input',run));run();})();
+const SMS=0.0096,CAR=0.0046,CALL=0.0166,PLAN=125;
+const run=()=>{[T,S,M].forEach(fill);const t=+T.value,sg=+S.value,mi=+M.value;
+const sms=t*sg*SMS,car=t*sg*CAR,call=mi*CALL,tot=PLAN+sms+car+call;
+$('pfTo').textContent=t.toLocaleString('en-US');$('pfSo').textContent=sg;$('pfMo').textContent=mi.toLocaleString('en-US');
+$('pfTot').firstChild.textContent='$'+Math.round(tot).toLocaleString('en-US');$('pfSms').textContent=m(sms);$('pfCar').textContent=m(car);$('pfCall').textContent=m(call);
+$('pfPer').textContent=t?'$'+(tot/t).toFixed(4):'—';};
+[T,S,M].forEach(i=>i.addEventListener('input',run));run();})();
 </script>
 </section>
 
