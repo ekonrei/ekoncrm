@@ -469,7 +469,7 @@ setTimeout(()=>{const H=innerHeight*1.5;document.querySelectorAll('.rv:not(.on),
   document.querySelectorAll('a[href*="calendly.com"]:not(#calBtn)').forEach(a=>{const u=new URL(a.href);if(d.name)u.searchParams.set('name',d.name);if(d.email)u.searchParams.set('email',d.email);K.forEach((k,i)=>{if(d[k])u.searchParams.set('a'+(i+1),d[k]);});a.href=u.toString();});
 }catch(e){}})();
 /* Usage rates — update here; shown wherever data-rate is used */
-const EKON_RATES={sms:'$0.0096',call:'$0.0166'};
+const EKON_RATES={sms:'$0.0096',carrier:'$0.0046',call:'$0.0166'};
 document.querySelectorAll('[data-rate]').forEach(e=>{e.textContent=EKON_RATES[e.dataset.rate];});
 
 /* ===== animation layer ===== */

@@ -1155,11 +1155,11 @@ body{animation:none!important;}
   <div class="wrap">
     <div class="head"><span class="kicker rv">Usage</span><h2 class="h2 rv d1" style="font-size:clamp(28px,3.6vw,44px);">Pay for what you send. <em>Nothing bundled.</em></h2><p class="lede rv d2">Your plan covers the platform. Texts and calls are billed as you use them.</p></div>
     <div class="usage rv">
-      <div class="us"><div class="us-k">SMS</div><div class="us-v" data-rate="sms">$0.0096</div><div class="us-d">per message segment</div></div>
+      <div class="us"><div class="us-k">SMS</div><div class="us-v" data-rate="sms">$0.0096</div><div class="us-d">per message segment + ~<span data-rate="carrier">$0.0046</span> carrier fee</div></div>
       <div class="us"><div class="us-k">Calling</div><div class="us-v" data-rate="call">$0.0166</div><div class="us-d">per minute · inbound and outbound</div></div>
       <div class="us"><div class="us-k">Email</div><div class="us-v">Included</div><div class="us-d">on every plan</div></div>
     </div>
-    <p class="fine">Carrier and provider rules still apply.</p>
+    <p class="fine">Usage rates may change. Carrier fees are set by the phone carriers and average about <span data-rate="carrier">$0.0046</span> per segment.</p>
   </div>
 </section>
 
@@ -1249,7 +1249,7 @@ setTimeout(()=>{const H=innerHeight*1.5;document.querySelectorAll('.rv:not(.on),
   document.querySelectorAll('a[href*="calendly.com"]:not(#calBtn)').forEach(a=>{const u=new URL(a.href);if(d.name)u.searchParams.set('name',d.name);if(d.email)u.searchParams.set('email',d.email);K.forEach((k,i)=>{if(d[k])u.searchParams.set('a'+(i+1),d[k]);});a.href=u.toString();});
 }catch(e){}})();
 /* Usage rates — update here; shown wherever data-rate is used */
-const EKON_RATES={sms:'$0.0096',call:'$0.0166'};
+const EKON_RATES={sms:'$0.0096',carrier:'$0.0046',call:'$0.0166'};
 document.querySelectorAll('[data-rate]').forEach(e=>{e.textContent=EKON_RATES[e.dataset.rate];});
 
 /* ===== animation layer ===== */
