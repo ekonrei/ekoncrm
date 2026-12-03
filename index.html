@@ -750,6 +750,25 @@ canvas.net{position:absolute;inset:0;z-index:-1;pointer-events:none;-webkit-mask
 .ov-ok{color:#047857;font-weight:600;font-size:13px;}
 .anchor-t{display:block;position:relative;top:-90px;height:0;}
 
+
+/* revamp: hero proof + stack strip */
+.hero-proof{display:flex;align-items:center;gap:14px;padding:8px 16px 8px 8px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid var(--nline-2);margin-top:4px;}
+.hp-avs{display:flex;}
+.hp-avs i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11.5px;font-weight:700;color:#fff;background:var(--c);border:2px solid var(--night);margin-left:-9px;box-shadow:0 4px 10px rgba(0,0,0,.3);transition:transform .25s var(--ease-out);}
+.hp-avs i:first-child{margin-left:0;}
+.hp-avs:hover i{transform:translateY(-2px);}
+.hp-avs:hover i:nth-child(2){transition-delay:.03s}.hp-avs:hover i:nth-child(3){transition-delay:.06s}.hp-avs:hover i:nth-child(4){transition-delay:.09s}.hp-avs:hover i:nth-child(5){transition-delay:.12s}
+.hp-t{font-size:14px;color:var(--ntext-2);}
+.hp-t b{color:#fff;font-weight:700;}
+.hp-t a{color:var(--accent-2);font-weight:600;margin-left:6px;white-space:nowrap;}
+@media(max-width:560px){.hero-proof{flex-direction:column;border-radius:18px;padding:12px 16px;gap:8px}.hp-t{text-align:center}}
+.stack-strip{background:var(--night);border-top:1px solid var(--nline);padding:22px 0;}
+.ss{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 18px;color:var(--ntext-2);}
+.ss b{font-family:var(--display);font-weight:700;font-size:17px;letter-spacing:-.01em;color:rgba(233,239,248,.72);transition:color .2s;}
+.ss b:hover{color:#fff;}
+.ss-l{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ntext-3);}
+.ss i{width:1px;height:18px;background:var(--nline-2);}
+@media(max-width:640px){.ss i{display:none}.ss{gap:8px 14px}.ss b{font-size:15px}}
 </style>
 <style id="motion">
 /* Motion: quick, subtle and GPU-only (opacity + transform). Turns off for people who ask their OS for reduced motion. */
@@ -771,6 +790,7 @@ body{animation:none!important;}
   canvas.net,.progress{display:none!important;}
 }
 </style>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 <nav class="nav" id="nav">
@@ -821,6 +841,10 @@ body{animation:none!important;}
         <a href="https://calendly.com/ekonrei/ekoncrm" target="_blank" rel="noopener" class="btn btn-p">Book a Demo <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a href="checkout.html" class="btn btn-o">Start EKON CRM</a>
       </div>
+      <div class="hero-proof rv d4">
+        <a href="#results" class="hp-avs" aria-label="See real payouts from EKON users"><i style="--c:#4C8DFF">A</i><i style="--c:#22B8F0">B</i><i style="--c:#10B981">J</i><i style="--c:#F5A524">N</i><i style="--c:#A78BFA">I</i></a>
+        <div class="hp-t"><b>$60,125 paid out</b> to 5 EKON users <a href="#results">See the proof →</a></div>
+      </div>
       <div class="hero-meta rv d4"><span><b>$125/mo</b> · no setup fee</span><span>Done-for-you build</span><span>A2P / 10DLC handled</span></div>
     </div>
 
@@ -854,9 +878,9 @@ body{animation:none!important;}
     </div>
   </div>
 </header>
-<section class="replace">
+<section class="stack-strip" aria-label="Works with">
   <div class="wrap">
-    <div class="proofbar rv"><span><b>$60,125 in payouts</b> from 5 EKON CRM users, including <b>$21,625 closed in 30 days</b>.</span><a href="#results">See the proof ↓</a></div>
+    <div class="ss rv"><span class="ss-l">Built on</span><b>GoHighLevel</b><i></i><b>LC Phone</b><i></i><span class="ss-l">Connect</span><b>Muse</b><b>Claude</b><b>Grok</b><i></i><span class="ss-l">Books with</span><b>Calendly</b></div>
   </div>
 </section>
 
@@ -1636,24 +1660,57 @@ addEventListener('DOMContentLoaded',function(){
 </section>
 
 <section class="sec" id="pricing">
+<style>
+.px{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin-top:52px;align-items:stretch;}
+.px-main{position:relative;overflow:hidden;isolation:isolate;border-radius:24px;padding:40px;background:radial-gradient(90% 80% at 100% 0%,#14284D 0%,var(--night-2) 55%);color:var(--ntext);border:1px solid #1A2945;box-shadow:0 40px 80px -40px rgba(8,16,31,.6);display:grid;grid-template-columns:1fr 1.1fr;gap:36px;}
+.px-main::before{content:"";position:absolute;width:420px;height:420px;right:-120px;top:-180px;border-radius:50%;background:radial-gradient(circle,rgba(76,141,255,.35),transparent 65%);filter:blur(30px);z-index:-1;}
+.px-k{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-2);}
+.px-main h3{font-family:var(--display);font-size:30px;font-weight:700;letter-spacing:-.03em;color:#fff;margin:10px 0 6px;}
+.px-main p{font-size:14.5px;color:var(--ntext-2);line-height:1.6;}
+.px-price{display:flex;align-items:baseline;gap:8px;margin:26px 0 4px;}
+.px-price b{font-family:var(--display);font-size:64px;font-weight:800;letter-spacing:-.05em;color:#fff;line-height:1;}
+.px-price span{font-size:15px;color:var(--ntext-2);}
+.px-sub{font-size:13px;color:var(--ntext-3);}
+.px-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;}
+.px-list{list-style:none;display:grid;gap:11px;align-content:start;padding:22px 24px;border-radius:18px;background:rgba(255,255,255,.03);border:1px solid var(--nline);}
+.px-list h4{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ntext-3);margin-bottom:4px;font-weight:700;}
+.px-list li{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--ntext);}
+.px-list svg{flex:none;color:var(--ok-2);}
+.px-side{display:grid;gap:16px;}
+.px-card{border-radius:22px;padding:28px;background:linear-gradient(180deg,#fff,#FCFDFF);border:1px solid var(--line);box-shadow:var(--shadow-1);display:flex;flex-direction:column;gap:8px;transition:transform .35s var(--ease-out),box-shadow .35s var(--ease-out);}
+a.px-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-3);}
+.px-card h3{font-family:var(--display);font-size:22px;font-weight:700;letter-spacing:-.02em;color:var(--ink);}
+.px-card p{font-size:14px;color:var(--ink-2);line-height:1.55;}
+.px-card .px-k{color:var(--accent);}
+.px-go{margin-top:auto;padding-top:10px;font-weight:700;font-size:14px;color:var(--accent);display:flex;align-items:center;gap:6px;}
+.px-rates{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px;}
+.px-rates div{padding:10px 12px;border-radius:12px;background:var(--surface-2);}
+.px-rates b{display:block;font-family:var(--display);font-size:18px;font-weight:700;color:var(--ink);letter-spacing:-.02em;}
+.px-rates span{font-size:11.5px;color:var(--ink-3);line-height:1.3;display:block;}
+@media(max-width:980px){.px{grid-template-columns:1fr;}.px-main{grid-template-columns:1fr;padding:30px 24px;gap:24px;}}
+@media(max-width:480px){.px-rates{grid-template-columns:1fr 1fr 1fr;}.px-price b{font-size:54px}}
+</style>
   <div class="wrap">
-    <div class="head ctr"><span class="kicker rv">Pricing</span><h2 class="h2 rv d1">Simple to start. <em>Room to grow.</em></h2></div>
-    <div class="pp">
-      <a class="pc rv" href="plans.html"><div class="pc-k"><span>All-in-One Wholesale CRM</span></div><h3>EKON CRM</h3><p>Run seller marketing, leads, offers, Follow Up, contracts and buyers from one system. Includes <b style="color:var(--ink)">Send Blast</b> and <b style="color:var(--ink)">Connect your AI</b>.</p><div class="pc-p"><b data-cu>$125</b><span>/mo · no setup fee</span></div><div class="pc-tag">See plan details →</div></a>
-      <a class="pc mid rv d1" href="https://calendly.com/ekonrei/ekoncrm" target="_blank" rel="noopener"><div class="pc-k"><span>Audit + done-for-you AI build</span></div><h3>AI Overhaul</h3><p>We audit your operation, map where AI fits, then build it for you.</p><div class="pc-p"><b class="pc-soon">Free consult</b></div><div class="pc-tag">Book free consultation →</div></a>
+    <div class="head ctr"><span class="kicker rv">Pricing</span><h2 class="h2 rv d1">One plan. <em>Everything included.</em></h2><p class="lede rv d2" style="margin-inline:auto;">No tiers to compare and no setup fee. Texts and calls are billed at cost as you use them.</p></div>
+    <div class="px">
+      <div class="px-main rv">
+        <div>
+          <span class="px-k">All-in-one wholesale CRM</span>
+          <h3>EKON CRM</h3>
+          <p>Seller marketing, leads, offers, Follow Up, contracts and buyers from one system, built for you.</p>
+          <div class="px-price"><b>$125</b><span>/month</span></div>
+          <div class="px-sub">No setup fee · month-to-month · cancel anytime</div>
+          <div class="px-cta"><a href="checkout.html" class="btn btn-p">Start EKON CRM <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="plans.html" class="btn btn-o">Plan details</a></div>
+        </div>
+        <ul class="px-list"><h4>Everything included</h4><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Send Blast SMS blaster</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Connect your AI (Muse, Claude, Grok)</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Positive Reply system</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Acquisitions + Follow Up pipelines</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Dispositions + Buyer Blast</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>KPIs, calendars + automations</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Done-for-you build</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>A2P / 10DLC registration</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>1-on-1 onboarding</li></ul>
+      </div>
+      <div class="px-side">
+        <a class="px-card rv d1" href="https://calendly.com/ekonrei/ekoncrm" target="_blank" rel="noopener"><span class="px-k">Free consultation</span><h3>AI Overhaul</h3><p>We audit your operation, map where AI fits, then build it inside your EKON CRM.</p><span class="px-go">Book a free consult <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <div class="px-card rv d2"><span class="px-k">Usage · billed at cost</span><h3>Pay for what you send.</h3>
+          <div class="px-rates"><div><b data-rate="sms">$0.0096</b><span>per SMS segment</span></div><div><b data-rate="call">$0.0166</b><span>per call minute</span></div><div><b>Free</b><span>email, on every plan</span></div></div>
+          <p class="fine" style="margin-top:4px;">Carrier and provider rules still apply.</p></div>
+      </div>
     </div>
-  </div>
-</section>
-
-<section class="sec-sm" style="padding-top:0;">
-  <div class="wrap">
-    <div class="head"><span class="kicker rv">Usage</span><h2 class="h2 rv d1" style="font-size:clamp(28px,3.6vw,42px);">Pay for what you send. <em>Nothing bundled.</em></h2><p class="lede rv d2">Your plan covers the platform. Texts and calls are billed as you use them.</p></div>
-    <div class="usage rv">
-      <div class="us"><div class="us-k">SMS</div><div class="us-v" data-rate="sms">$0.0096</div><div class="us-d">per message segment</div></div>
-      <div class="us"><div class="us-k">Calling</div><div class="us-v" data-rate="call">$0.0166</div><div class="us-d">per minute · inbound and outbound</div></div>
-      <div class="us"><div class="us-k">Email</div><div class="us-v">Included</div><div class="us-d">on every plan</div></div>
-    </div>
-    <p class="fine">Carrier and provider rules still apply.</p>
   </div>
 </section>
 
