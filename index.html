@@ -822,6 +822,9 @@ body{animation:none!important;}
     <a href="index.html#connect-ai" onclick="toggleSheet()">Connect AI</a>
     <a href="plans.html">Pricing</a>
     <a href="affiliate.html">Affiliates</a>
+    <a href="compare.html">Compare</a>
+    <a href="scripts.html">Free text scripts</a>
+    <a href="learn.html">Video lessons</a>
     <div class="sheet-div"></div>
     <a href="privacy.html">Privacy Policy</a>
     <a href="terms.html">Terms of Use</a>
@@ -1321,6 +1324,18 @@ addEventListener('DOMContentLoaded',function(){
   <div class="glow a"></div>
   <div class="wrap">
     <div class="head ctr"><span class="kicker rv">Real results</span><h2 class="h2 rv d1">Real deals. <em>Real wires.</em></h2><p class="lede rv d2" style="margin-inline:auto;">Real payouts and real words from wholesalers running on EKON.</p></div>
+    <style>
+.tick{position:relative;margin:40px auto 0;max-width:1100px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);}
+.tick-t{display:flex;gap:12px;width:max-content;animation:tkRun 38s linear infinite;}
+.tick:hover .tick-t{animation-play-state:paused;}
+.tk-i{display:inline-flex;align-items:center;gap:9px;padding:8px 16px 8px 8px;border-radius:100px;background:rgba(255,255,255,.04);border:1px solid var(--nline);font-size:14px;color:var(--ntext-2);white-space:nowrap;}
+.tk-i i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:800 12px var(--display);font-style:normal;color:#fff;background:var(--c);}
+.tk-i b{color:#fff;font-weight:600;}
+.tk-i em{font-style:normal;color:var(--ok-2);font-weight:700;font-family:var(--display);}
+@keyframes tkRun{to{transform:translateX(-50%);}}
+.off .tick-t{animation-play-state:paused;}
+</style>
+<div class="tick rv d2" aria-label="Recent payouts from EKON users"><div class="tick-t"><span class="tk-i"><i style="--c:#F472B6">L</i><b>Logan</b> got paid <em>$5,500</em></span><span class="tk-i"><i style="--c:#A78BFA">I</i><b>Isaiah</b> got paid <em>$4,500</em></span><span class="tk-i"><i style="--c:#F5A524">N</i><b>Nick</b> got paid <em>$21,625</em></span><span class="tk-i"><i style="--c:#10B981">J</i><b>JJ</b> got paid <em>$12,000</em></span><span class="tk-i"><i style="--c:#4C8DFF">A</i><b>Alex</b> got paid <em>$10,000</em></span><span class="tk-i"><i style="--c:#22B8F0">B</i><b>Brian</b> got paid <em>$6,500</em></span><span class="tk-i"><i style="--c:#A78BFA">I</i><b>Isaiah</b> got paid <em>$10,000</em></span><span aria-hidden="true" style="display:contents"><span class="tk-i"><i style="--c:#F472B6">L</i><b>Logan</b> got paid <em>$5,500</em></span><span class="tk-i"><i style="--c:#A78BFA">I</i><b>Isaiah</b> got paid <em>$4,500</em></span><span class="tk-i"><i style="--c:#F5A524">N</i><b>Nick</b> got paid <em>$21,625</em></span><span class="tk-i"><i style="--c:#10B981">J</i><b>JJ</b> got paid <em>$12,000</em></span><span class="tk-i"><i style="--c:#4C8DFF">A</i><b>Alex</b> got paid <em>$10,000</em></span><span class="tk-i"><i style="--c:#22B8F0">B</i><b>Brian</b> got paid <em>$6,500</em></span><span class="tk-i"><i style="--c:#A78BFA">I</i><b>Isaiah</b> got paid <em>$10,000</em></span></span></div></div>
     <div class="pcar rv d2" id="pcar" aria-roledescription="carousel" aria-label="Transaction proof">
       <div class="pc-sel" role="tablist"><button class="pc-b on" role="tab" aria-selected="true" data-i="0"><b>$5,500</b><small>Logan</small><i class="pc-bar"></i></button><button class="pc-b" role="tab" aria-selected="false" data-i="1"><b>$4,500</b><small>Isaiah</small><i class="pc-bar"></i></button><button class="pc-b" role="tab" aria-selected="false" data-i="2"><b>$10,000</b><small>Alex</small><i class="pc-bar"></i></button><button class="pc-b" role="tab" aria-selected="false" data-i="3"><b>$6,500</b><small>Brian</small><i class="pc-bar"></i></button><button class="pc-b" role="tab" aria-selected="false" data-i="4"><b>$12,000</b><small>JJ</small><i class="pc-bar"></i></button><button class="pc-b" role="tab" aria-selected="false" data-i="5"><b>$21,625</b><small>Nick</small><i class="pc-bar"></i></button><button class="pc-b" role="tab" aria-selected="false" data-i="6"><b>$10,000</b><small>Isaiah</small><i class="pc-bar"></i></button></div>
       <div class="pc-stage">
@@ -1367,6 +1382,64 @@ addEventListener('DOMContentLoaded',function(){
     </div>
     <p class="fine" style="text-align:center;">Screenshots shown as transaction proof. Sensitive account details remain masked where applicable.</p>
   </div>
+</section>
+
+<section class="sec" id="profit">
+<style>
+.pf{display:grid;grid-template-columns:1.05fr 1fr;gap:16px;margin-top:52px;align-items:stretch;}
+.pf-in{border-radius:22px;background:linear-gradient(180deg,#fff,#FCFDFF);border:1px solid var(--line);box-shadow:var(--shadow-2);padding:30px;display:grid;gap:26px;}
+.pf-f{display:grid;gap:10px;}
+.pf-f label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:600;font-size:15px;color:var(--ink);}
+.pf-f label output{font:800 22px var(--display);letter-spacing:-.02em;color:var(--accent);}
+.pf-f small{font-size:12.5px;color:var(--ink-3);}
+.pf input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--accent) var(--p,50%),var(--surface-3) var(--p,50%));outline:none;}
+.pf input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--accent);box-shadow:0 4px 12px -2px rgba(37,99,235,.45);cursor:grab;transition:transform .15s;}
+.pf input[type=range]::-webkit-slider-thumb:active{transform:scale(1.15);cursor:grabbing;}
+.pf input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid var(--accent);cursor:grab;}
+.pf-out{border-radius:22px;padding:32px;color:var(--ntext);background:radial-gradient(90% 80% at 100% 0%,#14284D 0%,var(--night-2) 55%);border:1px solid #1A2945;box-shadow:0 40px 80px -40px rgba(8,16,31,.6);display:grid;gap:20px;align-content:start;position:relative;overflow:hidden;isolation:isolate;}
+.pf-out::before{content:"";position:absolute;width:380px;height:380px;right:-140px;top:-180px;border-radius:50%;background:radial-gradient(circle,rgba(52,211,153,.22),transparent 65%);filter:blur(30px);z-index:-1;}
+.pf-k{font:700 10.5px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--ntext-3);}
+.pf-big{font:800 clamp(48px,6vw,76px)/1 var(--display);letter-spacing:-.05em;color:#fff;}
+.pf-big span{font-size:.32em;letter-spacing:0;color:var(--ntext-3);font-weight:600;}
+.pf-g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.pf-g div{padding:14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--nline);}
+.pf-g b{display:block;font:700 22px var(--display);color:#fff;letter-spacing:-.02em;}
+.pf-g span{font-size:12px;color:var(--ntext-3);line-height:1.3;display:block;}
+.pf-roi{display:flex;align-items:center;gap:10px;font-size:14.5px;color:var(--ntext-2);}
+.pf-roi b{color:var(--ok-2);font-family:var(--display);font-size:18px;}
+.pf-out .btn{justify-self:start;}
+@media(max-width:900px){.pf{grid-template-columns:1fr;}.pf-in,.pf-out{padding:24px;}}
+@media(max-width:340px){.pf-g{grid-template-columns:1fr 1fr;}}
+@media(max-width:480px){.pf-g div{padding:12px 10px;}.pf-g b{font-size:19px;}}
+</style>
+  <div class="wrap">
+    <div class="head ctr"><span class="kicker rv">Profit calculator</span><h2 class="h2 rv d1">What could your texts <em>turn into?</em></h2><p class="lede rv d2" style="margin-inline:auto;">Move the sliders to match your market. Every number is an estimate you control, not a promise.</p></div>
+    <div class="pf">
+      <div class="pf-in rv">
+        <div class="pf-f"><label for="pfT">Sellers texted a month <output id="pfTo">10,000</output></label><input type="range" id="pfT" min="1000" max="50000" step="500" value="10000"><small>The size of the lists you blast each month.</small></div>
+        <div class="pf-f"><label for="pfR">Positive reply rate <output id="pfRo">2.0%</output></label><input type="range" id="pfR" min="0.5" max="5" step="0.1" value="2"><small>Sellers who reply interested. Send Blast tracks yours for every campaign.</small></div>
+        <div class="pf-f"><label for="pfC">Positive replies that close <output id="pfCo">1.5%</output></label><input type="range" id="pfC" min="0.5" max="5" step="0.1" value="1.5"><small>How many interested sellers become a signed, assigned deal.</small></div>
+        <div class="pf-f"><label for="pfF">Average assignment fee <output id="pfFo">$8,000</output></label><input type="range" id="pfF" min="2000" max="30000" step="500" value="8000"><small>Recent EKON payouts ranged from $4,500 to $21,625.</small></div>
+      </div>
+      <div class="pf-out rv d1" aria-live="polite">
+        <span class="pf-k">Estimated fees a month</span>
+        <div class="pf-big" id="pfFee">$24,000<span>/mo</span></div>
+        <div class="pf-g"><div><b id="pfPos">200</b><span>positive replies</span></div><div><b id="pfDeals">3.0</b><span>deals a month</span></div><div><b id="pfCost">$221</b><span>EKON + texting cost</span></div></div>
+        <div class="pf-roi">Return on what you spend: <b id="pfRoi">108x</b></div>
+        <a href="checkout.html" class="btn btn-p">Start EKON CRM <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <p class="fine" style="color:var(--ntext-3);margin:0">Estimates only. Cost assumes one SMS segment per text at <span data-rate="sms">$0.0096</span> plus the $125 plan. Results depend on your lists, market, offers and follow up.</p>
+      </div>
+    </div>
+  </div>
+<script>
+(function(){const $=id=>document.getElementById(id);const T=$('pfT');if(!T)return;const R=$('pfR'),C=$('pfC'),F=$('pfF');const m=n=>'$'+Math.round(n).toLocaleString('en-US');
+const fill=i=>i.style.setProperty('--p',((i.value-i.min)/(i.max-i.min)*100)+'%');
+const run=()=>{[T,R,C,F].forEach(fill);const t=+T.value,r=+R.value/100,c=+C.value/100,f=+F.value;const sms=parseFloat((window.EKON_RATES||{sms:'$0.0096'}).sms.replace('$',''))||0.0096;
+const pos=t*r,deals=pos*c,fee=deals*f,cost=125+t*sms;
+$('pfTo').textContent=t.toLocaleString('en-US');$('pfRo').textContent=(+R.value).toFixed(1)+'%';$('pfCo').textContent=(+C.value).toFixed(1)+'%';$('pfFo').textContent=m(f);
+$('pfFee').firstChild.textContent=m(fee);$('pfPos').textContent=Math.round(pos).toLocaleString('en-US');$('pfDeals').textContent=deals.toFixed(1);$('pfCost').textContent=m(cost);$('pfRoi').textContent=(fee/cost>=10?Math.round(fee/cost):(fee/cost).toFixed(1))+'x';};
+[T,R,C,F].forEach(i=>i.addEventListener('input',run));run();})();
+</script>
 </section>
 
 <section class="sec-sm">
@@ -1731,6 +1804,22 @@ a.px-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-3);}
   </div>
 </section>
 
+<section class="sec-sm" id="resources" style="padding-top:20px;">
+<style>
+.rs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px;}
+.rs-c{position:relative;overflow:hidden;border-radius:20px;padding:26px;background:linear-gradient(180deg,#fff,#FCFDFF);border:1px solid var(--line);box-shadow:var(--shadow-1);display:flex;flex-direction:column;gap:8px;transition:transform .35s var(--ease-out),box-shadow .35s var(--ease-out),border-color .25s;}
+.rs-c:hover{transform:translateY(-3px);box-shadow:var(--shadow-3);border-color:rgba(37,99,235,.28);}
+.rs-k{font:700 10px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--accent);}
+.rs-c h3{font:700 22px var(--display);letter-spacing:-.02em;color:var(--ink);}
+.rs-c p{font-size:14.5px;color:var(--ink-2);line-height:1.55;}
+.rs-go{margin-top:auto;padding-top:10px;font-weight:700;font-size:14px;color:var(--accent);display:inline-flex;align-items:center;gap:6px;}
+.rs-go svg{transition:transform .25s var(--ease-out);}
+.rs-c:hover .rs-go svg{transform:translateX(3px);}
+@media(max-width:900px){.rs{grid-template-columns:1fr;}}
+</style>
+  <div class="wrap"><div class="head ctr"><span class="kicker rv">Free resources</span><h2 class="h2 rv d1">Steal our <em>playbook.</em></h2></div><div class="rs"><a class="rs-c rv" href="scripts.html"><span class="rs-k">Free PDF</span><h3>25 text scripts</h3><p>First texts, follow ups and objection replies that get sellers talking.</p><span class="rs-go">Download free <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rs-c rv d1" href="compare.html"><span class="rs-k">Compare</span><h3>EKON vs. your stack</h3><p>See side by side what you get, and what your current tools really cost.</p><span class="rs-go">Compare now <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="rs-c rv d2" href="learn.html"><span class="rs-k">EKON Academy</span><h3>Video lessons</h3><p>Short lessons for every part of your operation, from first blast to buyer blast.</p><span class="rs-go">Browse lessons <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div></div>
+</section>
+
 <section class="sec-sm" style="padding-top:0;">
   <div class="wrap">
     <div class="fin rv" data-net>
@@ -1764,7 +1853,7 @@ a.px-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-3);}
     <div class="foot-cols">
       <div><h4>Product</h4><a href="index.html#platform">Platform</a><a href="index.html#send-blast">Send Blast</a><a href="index.html#connect-ai">Connect AI</a><a href="plans.html">Pricing</a><a href="plans.html#compare">Compare plans</a></div>
       <div><h4>Company</h4><a href="affiliate.html">Affiliates</a><a href="https://discord.gg/GQHkDfzHP2" target="_blank" rel="noopener">Discord</a><a href="mailto:support@ekoncrm.com">support@ekoncrm.com</a><a href="https://calendly.com/ekonrei/ekoncrm" target="_blank" rel="noopener">Book a demo</a></div>
-      <div><h4>Legal</h4><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
+      <div><h4>Resources</h4><a href="compare.html">Compare EKON</a><a href="learn.html">Video lessons</a><a href="scripts.html">Free text scripts</a><a href="markets.html">Markets</a></div><div><h4>Legal</h4><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
     </div>
     <div class="foot-co"><span>© 2026 EKON Software LLC. All rights reserved.</span><span>Built for real estate wholesalers.</span></div>
   </div>

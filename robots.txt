@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /welcome.html
+Disallow: /kickoff-booked.html
+Disallow: /demo-booked.html
+
+Sitemap: https://ekoncrm.com/sitemap.xml
