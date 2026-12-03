@@ -8,6 +8,11 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'AW-18386871033');
+  /* Conversion tracking. Paste the label from Google Ads > Goals > Conversions (the part after "AW-18386871033/") to count these as conversions. */
+  window.EKON_CONV={demoClick:'',demoBooked:''};
+  window.ekonConv=function(name,params){try{gtag('event',name,params||{});var l=EKON_CONV[name==='book_demo_click'?'demoClick':name==='demo_booked'?'demoBooked':''];if(l)gtag('event','conversion',{send_to:'AW-18386871033/'+l});}catch(e){}};
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="calendly.com"]');if(a)ekonConv('book_demo_click',{page_path:location.pathname,link_text:(a.textContent||'').trim().slice(0,60)});},true);
+  ekonConv('demo_booked',{page_path:location.pathname});
 </script>
 
 <!-- Rewardful affiliate tracking -->
