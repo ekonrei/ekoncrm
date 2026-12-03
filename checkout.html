@@ -516,7 +516,7 @@ body{animation:none!important;}
     </div>
     <h6>What you get</h6>
     <div class="incw" data-p="crm"><ul class="inc"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg><span>Done-for-you wholesale CRM</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg><span>Seller marketing + Positive Replies</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg><span>Acquisitions + Follow Up</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg><span>Dispositions + Buyer Blast</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg><span>KPIs + automations</span></li></ul><div class="inc2"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg>A2P setup included</span><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg>1-on-1 onboarding included</span></div></div>
-    <p class="use-n">SMS <b data-rate="sms">$0.0096</b>/segment · Calling <b data-rate="call">$0.0166</b>/min — billed as you use them.</p>
+    <p class="use-n">SMS <b data-rate="sms">$0.0096</b>/segment + ~<span data-rate="carrier">$0.0046</span> carrier fee · Calling <b data-rate="call">$0.0166</b>/min — billed as you use them.</p>
   </aside>
 
   <form class="fc" id="cof" novalidate><input type="hidden" name="plan_key" id="planKey" value="crm">
@@ -586,7 +586,7 @@ setTimeout(()=>{const H=innerHeight*1.5;document.querySelectorAll('.rv:not(.on),
   document.querySelectorAll('a[href*="calendly.com"]:not(#calBtn)').forEach(a=>{const u=new URL(a.href);if(d.name)u.searchParams.set('name',d.name);if(d.email)u.searchParams.set('email',d.email);K.forEach((k,i)=>{if(d[k])u.searchParams.set('a'+(i+1),d[k]);});a.href=u.toString();});
 }catch(e){}})();
 /* Usage rates — update here; shown wherever data-rate is used */
-const EKON_RATES={sms:'$0.0096',call:'$0.0166'};
+const EKON_RATES={sms:'$0.0096',carrier:'$0.0046',call:'$0.0166'};
 document.querySelectorAll('[data-rate]').forEach(e=>{e.textContent=EKON_RATES[e.dataset.rate];});
 
 /* ===== animation layer ===== */
