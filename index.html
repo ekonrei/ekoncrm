@@ -766,6 +766,7 @@ body{animation:none!important;}
     <ul class="nlinks">
       <li><a href="index.html" class="act">Home</a></li>
       <li><a href="index.html#platform">Platform</a></li>
+      <li><a href="index.html#send-blast">Send Blast</a></li>
       <li><a href="index.html#results">Results</a></li>
       <li><a href="index.html#connect-ai">Connect AI</a></li>
       <li><a href="plans.html">Pricing</a></li>
@@ -783,6 +784,7 @@ body{animation:none!important;}
     <button class="sheet-x" aria-label="Close menu" onclick="toggleSheet()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <a href="index.html">Home</a>
     <a href="index.html#platform" onclick="toggleSheet()">Platform</a>
+    <a href="index.html#send-blast" onclick="toggleSheet()">Send Blast</a>
     <a href="index.html#results" onclick="toggleSheet()">Results</a>
     <a href="index.html#connect-ai" onclick="toggleSheet()">Connect AI</a>
     <a href="plans.html">Pricing</a>
@@ -949,6 +951,192 @@ body{animation:none!important;}
     </div>
     <p class="why3-f rv">Powered by GoHighLevel. Built into a wholesale operating system by EKON.</p>
   </div>
+</section>
+
+<section class="sec sb" id="send-blast">
+<style>
+.sb{background:linear-gradient(180deg,var(--bg) 0%,#EEF3FB 100%);position:relative;overflow:hidden;}
+.sb .head{margin-bottom:44px;}
+.sb-new{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);background:var(--accent-t);border:1px solid rgba(37,99,235,.18);padding:6px 12px;border-radius:999px;}
+.sb-new i{width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(16,185,129,.5);animation:sbPing 2.2s var(--ease-out) infinite;}
+@keyframes sbPing{0%{box-shadow:0 0 0 0 rgba(16,185,129,.5)}70%,100%{box-shadow:0 0 0 7px rgba(16,185,129,0)}}
+/* video frame */
+.sb-frame{position:relative;max-width:1040px;margin:0 auto;border-radius:18px;background:#fff;border:1px solid var(--line);box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 40px 80px -30px rgba(8,16,31,.28),0 18px 36px -18px rgba(37,99,235,.22);overflow:hidden;}
+.sb-bar{display:flex;align-items:center;gap:14px;height:42px;padding:0 16px;border-bottom:1px solid var(--line);background:var(--surface-2);}
+.sb-dots{display:flex;gap:6px}.sb-dots i{width:10px;height:10px;border-radius:50%;background:var(--line-2);}
+.sb-url{flex:1;max-width:360px;margin:0 auto;height:24px;border-radius:7px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:var(--ink-3);font-weight:500;}
+.sb-url svg{color:var(--ok);}
+.sb-vid{position:relative;aspect-ratio:1280/800;background:#F7F9FC;cursor:pointer;}
+.sb-vid video,.sb-vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+.sb-play{position:absolute;left:50%;top:50%;translate:-50% -50%;display:flex;align-items:center;gap:10px;padding:14px 22px 14px 16px;border-radius:999px;border:0;background:rgba(8,16,31,.88);color:#fff;font:700 15px var(--body);cursor:pointer;box-shadow:0 16px 40px -10px rgba(8,16,31,.5);transition:transform .2s var(--ease-out),opacity .25s,background .2s;backdrop-filter:blur(6px);}
+.sb-play{white-space:nowrap;}
+.sb-play span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);}
+.sb-play:hover{transform:scale(1.04);background:rgba(8,16,31,.95);}
+.sb-vid.playing .sb-play{opacity:0;pointer-events:none;transform:scale(.94);}
+.sb-prog{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(8,16,31,.06);}
+.sb-prog b{display:block;height:100%;width:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(0);}
+.sb-ch{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:1040px;margin:18px auto 0;}
+.sb-ch button{font:600 13px var(--body);color:var(--ink-2);background:#fff;border:1px solid var(--line);padding:7px 13px;border-radius:999px;cursor:pointer;transition:color .2s,border-color .2s,background .2s,transform .18s var(--ease-out);}
+.sb-ch button:hover{border-color:var(--line-2);color:var(--ink);}
+.sb-ch button:active{transform:scale(.97);}
+.sb-ch button.on{background:var(--ink);border-color:var(--ink);color:#fff;}
+.sb-note{text-align:center;font-size:12.5px;color:var(--ink-3);margin-top:12px;}
+/* features */
+.sb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:72px;}
+.sb-f{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px 24px;transition:transform .25s var(--ease-out),box-shadow .25s var(--ease-out),border-color .25s;}
+.sb-f:hover{transform:translateY(-3px);border-color:var(--line-2);box-shadow:0 18px 40px -22px rgba(8,16,31,.25);}
+.sb-f i{display:grid;place-items:center;width:42px;height:42px;border-radius:11px;background:var(--accent-t);color:var(--accent);margin-bottom:16px;}
+.sb-f h3{font-family:var(--display);font-size:20px;font-weight:700;letter-spacing:-.02em;color:var(--ink);margin-bottom:8px;}
+.sb-f p{font-size:14.5px;line-height:1.6;color:var(--ink-2);}
+.sb-f ul{list-style:none;margin-top:14px;display:grid;gap:7px;}
+.sb-f li{font-size:13.5px;color:var(--ink-2);display:flex;gap:8px;align-items:flex-start;line-height:1.45;}
+.sb-f li::before{content:"";flex:none;width:14px;height:14px;margin-top:2px;border-radius:50%;background:var(--accent-t) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563EB' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/9px no-repeat;}
+@media(max-width:980px){.sb-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:640px){.sb-grid{grid-template-columns:1fr;}.sb-bar{height:34px}.sb-url{display:none}.sb-play{padding:9px 14px 9px 9px;font-size:13px;gap:8px}.sb-play span{width:24px;height:24px}}
+/* safety */
+.sb-safe{margin-top:16px;display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;background:var(--night);color:var(--ntext);border-radius:22px;padding:48px;position:relative;overflow:hidden;isolation:isolate;}
+.sb-safe::before{content:"";position:absolute;width:520px;height:520px;right:-140px;top:-200px;border-radius:50%;background:radial-gradient(circle,rgba(16,185,129,.22),transparent 65%);filter:blur(40px);z-index:-1;}
+.sb-safe .kicker{color:var(--ok-2);}
+.sb-safe h3{font-family:var(--display);font-size:clamp(26px,3vw,36px);font-weight:700;letter-spacing:-.03em;line-height:1.08;color:#fff;margin:14px 0 12px;text-wrap:balance;}
+.sb-safe h3 em{font-style:normal;color:var(--ok-2);}
+.sb-safe>div>p{color:var(--ntext-2);font-size:15.5px;line-height:1.65;}
+.sb-sl{list-style:none;display:grid;gap:10px;margin-top:22px;}
+.sb-sl li{display:flex;gap:12px;font-size:14.5px;color:var(--ntext);line-height:1.5;}
+.sb-sl li b{color:#fff;font-weight:600;}
+.sb-sl li span{color:var(--ntext-2);}
+.sb-sl li::before{content:"";flex:none;width:18px;height:18px;margin-top:2px;border-radius:6px;background:rgba(16,185,129,.16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2334D399' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/11px no-repeat;}
+/* health card */
+.sb-h{background:var(--night-2);border:1px solid var(--nline-2);border-radius:16px;padding:22px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6);}
+.sb-h-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--ntext-2);}
+.sb-h-top b{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ntext-3);}
+.sb-pill{font-size:11.5px;font-weight:700;color:var(--ok-2);background:rgba(16,185,129,.12);padding:4px 10px;border-radius:999px;transition:color .3s,background .3s;}
+.sb-pill.warn{color:var(--warn);background:rgba(245,165,36,.14);}
+.sb-pill.stop{color:#FCA5A5;background:rgba(239,68,68,.14);}
+.sb-rate{font-family:var(--display);font-size:46px;font-weight:700;letter-spacing:-.03em;color:#fff;margin:8px 0 2px;font-variant-numeric:tabular-nums;}
+.sb-rate small{font-family:var(--body);font-size:14px;font-weight:500;color:var(--ntext-3);letter-spacing:0;margin-left:8px;}
+.sb-meter{position:relative;height:8px;border-radius:99px;background:linear-gradient(90deg,#10B981 0%,#10B981 50%,#F5A524 66%,#EF4444 100%);opacity:.9;margin:22px 0 8px;}
+.sb-dot{position:absolute;top:50%;left:0;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.15),0 4px 10px rgba(0,0,0,.4);transition:left .9s var(--ease-out);}
+.sb-ticks{position:relative;height:16px;font-size:11px;color:var(--ntext-3);}
+.sb-ticks span{position:absolute;translate:-50% 0;white-space:nowrap;}
+.sb-ticks b{font-weight:400;}
+@media(max-width:640px){.sb-ticks b{display:none;}}
+.sb-ev{margin-top:18px;border-top:1px solid var(--nline);padding-top:14px;display:grid;gap:8px;min-height:92px;}
+.sb-e{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--ntext-2);animation:sbIn .45s var(--ease-out) both;}
+.sb-e i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--ok);}
+.sb-e.w i{background:var(--warn);}.sb-e.r i{background:#EF4444;}
+.sb-e em{font-style:normal;color:var(--ntext-3);margin-left:auto;font-size:12px;}
+@keyframes sbIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(max-width:900px){.sb-safe{grid-template-columns:1fr;padding:32px 22px;gap:28px;}}
+.sb-cta{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:44px;}
+</style>
+  <div class="wrap">
+    <div class="head ctr">
+      <span class="sb-new rv"><i></i>New in EKON CRM · Send Blast</span>
+      <h2 class="h2 rv d1">Text thousands of sellers. <em>Keep your numbers healthy.</em></h2>
+      <p class="lede rv d2" style="margin-inline:auto;">Send Blast is our SMS blaster built right inside EKON CRM. Upload a list, pick your messages and hit start. It cleans the list, rotates your numbers, texts each seller in their own time zone and pauses itself before your account gets in trouble. No workflows to build.</p>
+    </div>
+
+    <div class="sb-frame rv d2" id="sbFrame">
+      <div class="sb-bar"><div class="sb-dots"><i></i><i></i><i></i></div><div class="sb-url"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>EKON CRM · Send Blast</div><div style="width:42px"></div></div>
+      <div class="sb-vid" id="sbVid">
+        <video id="sbVideo" muted playsinline preload="none" poster="img/send-blast-poster.webp" aria-label="Send Blast demo video: overview, uploading a list, campaigns, contacts, numbers, templates, follow-ups and settings">
+          <source src="img/send-blast-demo.mp4" type="video/mp4">
+        </video>
+        <button type="button" class="sb-play" id="sbPlay" aria-label="Play the Send Blast demo"><span><svg width="12" height="12" viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l13-7.5z"/></svg></span>Watch the 90-second demo</button>
+        <div class="sb-prog" aria-hidden="true"><b id="sbProg"></b></div>
+      </div>
+    </div>
+    <div class="sb-ch rv d3" id="sbCh" role="group" aria-label="Jump to a part of the demo">
+      <button type="button" data-t="0">Overview</button><button type="button" data-t="22">Upload &amp; clean</button><button type="button" data-t="45">Campaigns</button><button type="button" data-t="52">Contacts</button><button type="button" data-t="58">Numbers</button><button type="button" data-t="62">Templates</button><button type="button" data-t="70">Follow-ups</button><button type="button" data-t="74">Settings</button>
+    </div>
+    <p class="sb-note">Demo account with sample data. Names and numbers are made up.</p>
+
+    <div class="sb-grid">
+      <div class="sb-f"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></i><h3>Upload a list, it cleans itself</h3><p>Drop in a CSV from any list source. Send Blast maps the columns and scrubs the list before a single text goes out.</p>
+        <ul><li>Removes bad and duplicate phones</li><li>Skips opt-outs, DND and people you texted recently</li><li>Makes a smart list for every campaign</li></ul></div>
+      <div class="sb-f"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><h3>Sends like a real person</h3><p>No bursts of identical texts. Messages go out at a natural pace, spread across your numbers.</p>
+        <ul><li>Rotates your numbers with a daily max on each</li><li>Texts each seller in their own local hours</li><li>Uneven, human-like gaps between texts</li></ul></div>
+      <div class="sb-f"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></i><h3>Messages that get answers</h3><p>Write a few templates and every text comes out a little different. Ready for houses and land.</p>
+        <ul><li>Spin text like {Hi|Hey} plus your merge fields</li><li>Land fields: acreage, county, APN and offer</li><li>Follow-up plans that stop when they reply</li></ul></div>
+      <div class="sb-f"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></i><h3>Campaigns on a calendar</h3><p>Start a list now or schedule it for later, and run several campaigns side by side.</p>
+        <ul><li>Schedule a list for any day and time</li><li>Pause, resume or re-text people who never answered</li><li>Every campaign tagged in your CRM</li></ul></div>
+      <div class="sb-f"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></i><h3>See what's working, live</h3><p>Watch texts go out in real time and see which messages actually get replies.</p>
+        <ul><li>Live feed of every text sent</li><li>Reply and opt-out rate for each message</li><li>Replies by day, a state map and the best time to text</li></ul></div>
+      <div class="sb-f"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></i><h3>Contacts and smart lists</h3><p>A clean contact list with only the people Send Blast texted, so it never mixes with the rest of your CRM.</p>
+        <ul><li>Filter by campaign, state, replied or opted out</li><li>Save smart lists that stay up to date</li><li>Text a smart list as a new campaign</li></ul></div>
+    </div>
+
+    <div class="sb-safe rv">
+      <div>
+        <span class="kicker">Built-in safety</span>
+        <h3>Pauses itself <em>before</em> your account gets restricted.</h3>
+        <p>Too many opt-outs can get a texting account restricted. Send Blast tracks every text on the whole account with the same opt-out math your phone provider uses, and steps in early.</p>
+        <ul class="sb-sl">
+          <li><div><b>7-day opt-out guard.</b> <span>Pauses the blast before your rate reaches the restricted line.</span></div></li>
+          <li><div><b>Bad messages turn off on their own.</b> <span>A template that carriers keep blocking stops being used.</span></div></li>
+          <li><div><b>Numbers rest when they're tired.</b> <span>A number with too many opt-outs takes the rest of the day off.</span></div></li>
+          <li><div><b>Opt-outs handled for you.</b> <span>STOP and DND get tagged and added to a do-not-text list.</span></div></li>
+          <li><div><b>Auto-pause on account problems.</b> <span>Suspensions and texting limits pause the blast instead of burning your list, and you get alerts if the server goes down.</span></div></li>
+        </ul>
+      </div>
+      <div class="sb-h" id="sbHealth" aria-hidden="true">
+        <div class="sb-h-top"><b>Account health · 7 days</b><span class="sb-pill" id="sbPill">Healthy</span></div>
+        <div class="sb-rate"><span id="sbRate">1.3%</span><small>opt-out rate</small></div>
+        <div class="sb-meter"><span class="sb-dot" id="sbDot" style="left:13%"></span></div>
+        <div class="sb-ticks"><span style="left:40%">4%<b> warning</b></span><span style="left:60%">6%<b> restricted</b></span></div>
+        <div class="sb-ev" id="sbEv">
+          <div class="sb-e"><i></i>Sending 4 texts a minute across 3 numbers<em>now</em></div>
+          <div class="sb-e"><i></i>Opt-out tagged DND and added to do-not-text<em>2m</em></div>
+          <div class="sb-e"><i></i>Indy 2 resting until tomorrow<em>9m</em></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sb-cta rv">
+      <a href="https://calendly.com/ekonrei/ekoncrm" target="_blank" rel="noopener" class="btn btn-p">See Send Blast on a demo <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="plans.html" class="btn btn-o">See plans</a>
+    </div>
+  </div>
+<script>
+addEventListener('DOMContentLoaded',function(){
+(function(){
+  const box=document.getElementById('sbVid'),v=document.getElementById('sbVideo'),play=document.getElementById('sbPlay'),prog=document.getElementById('sbProg'),ch=[...document.querySelectorAll('#sbCh button')];
+  if(!box||!v)return;
+  let user=false;
+  const go=t=>{if(v.preload!=='auto'){v.preload='auto';}if(t!=null){const seek=()=>{v.currentTime=t;};v.readyState>=1?seek():v.addEventListener('loadedmetadata',seek,{once:true});}v.play().catch(()=>{});};
+  play.addEventListener('click',e=>{e.stopPropagation();user=true;v.muted=true;go(null);});
+  box.addEventListener('click',()=>{if(!box.classList.contains('playing')){user=true;go(null);}else{v.pause();}});
+  v.addEventListener('play',()=>box.classList.add('playing'));
+  v.addEventListener('pause',()=>box.classList.remove('playing'));
+  v.addEventListener('ended',()=>{v.currentTime=0;v.play().catch(()=>{});});
+  ch.forEach(b=>b.addEventListener('click',()=>{user=true;go(+b.dataset.t);}));
+  // progress bar + active chapter, drawn each frame while playing
+  const tick=()=>{if(v.duration){prog.style.transform='scaleX('+(v.currentTime/v.duration)+')';let a=0;ch.forEach((b,i)=>{if(v.currentTime>=+b.dataset.t-.05)a=i;});ch.forEach((b,i)=>b.classList.toggle('on',i===a&&(box.classList.contains('playing')||v.currentTime>0)));}if(!v.paused)requestAnimationFrame(tick);};
+  v.addEventListener('play',()=>requestAnimationFrame(tick));v.addEventListener('seeked',tick);
+  // autoplay (muted) on desktop when it scrolls into view; pause when it leaves
+  const auto=!LITE&&!(navigator.connection&&navigator.connection.saveData);
+  new IntersectionObserver(es=>{const on=es[0].isIntersecting;if(on&&(auto||user))go(null);else if(!on&&!v.paused)v.pause();},{threshold:.45}).observe(box);
+})();
+// account health card: a calm loop that shows the guard stepping in
+(function(){
+  const card=document.getElementById('sbHealth');if(!card)return;
+  const dot=document.getElementById('sbDot'),rate=document.getElementById('sbRate'),pill=document.getElementById('sbPill'),ev=document.getElementById('sbEv');
+  const steps=[
+    [1.3,'Healthy','','Sending 4 texts a minute across 3 numbers',''],
+    [2.1,'Healthy','','Template "Too pushy" turned off: carriers blocked 13%','w'],
+    [3.4,'Watch','warn','Opt-outs rising: slowing down and resting Detroit','w'],
+    [3.7,'Paused','stop','Blast paused before the restricted line. Your numbers are safe.','r'],
+    [1.8,'Healthy','','Back to normal. Blast resumed with fresh messages',''],
+  ];
+  let i=1,vis=false;
+  new IntersectionObserver(es=>{vis=es[0].isIntersecting;},{threshold:.4}).observe(card);
+  const show=()=>{const [r,l,c,m,k]=steps[i];dot.style.left=(r/10*100)+'%';rate.textContent=r.toFixed(1)+'%';pill.textContent=l;pill.className='sb-pill'+(c?' '+c:'');
+    const d=document.createElement('div');d.className='sb-e'+(k?' '+k:'');d.innerHTML='<i></i><span></span><em>now</em>';d.querySelector('span').textContent=m;
+    ev.querySelectorAll('em').forEach((e,j)=>{e.textContent=['2m','6m','9m'][j]||'';});ev.prepend(d);while(ev.children.length>3)ev.lastElementChild.remove();i=(i+1)%steps.length;};
+  setInterval(()=>{if(vis&&!document.hidden)show();},2800);
+})();
+});
+</script>
 </section>
 
 <section class="night sec" id="results" style="overflow:hidden;overflow:clip;">
@@ -1354,7 +1542,7 @@ body{animation:none!important;}
       <p class="foot-tag">The operating system for wholesale real estate — marketing, acquisitions, dispositions, team management, and AI, built for you.</p>
     </div>
     <div class="foot-cols">
-      <div><h4>Product</h4><a href="index.html#platform">Platform</a><a href="index.html#connect-ai">Connect AI</a><a href="plans.html">Pricing</a><a href="plans.html#compare">Compare plans</a></div>
+      <div><h4>Product</h4><a href="index.html#platform">Platform</a><a href="index.html#send-blast">Send Blast</a><a href="index.html#connect-ai">Connect AI</a><a href="plans.html">Pricing</a><a href="plans.html#compare">Compare plans</a></div>
       <div><h4>Company</h4><a href="affiliate.html">Affiliates</a><a href="https://discord.gg/GQHkDfzHP2" target="_blank" rel="noopener">Discord</a><a href="mailto:support@ekoncrm.com">support@ekoncrm.com</a><a href="https://calendly.com/ekonrei/ekoncrm" target="_blank" rel="noopener">Book a demo</a></div>
       <div><h4>Legal</h4><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
     </div>
