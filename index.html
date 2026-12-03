@@ -292,6 +292,19 @@ canvas.net{position:absolute;inset:0;z-index:-1;pointer-events:none;-webkit-mask
 .hero h1{font-family:var(--display);font-weight:700;font-size:clamp(42px,7vw,88px);line-height:.96;letter-spacing:-.045em;color:#fff;max-width:1000px;text-wrap:balance;}
 .hero h1 em{font-style:normal;background:linear-gradient(100deg,#7FB0FF 0%,#4C8DFF 45%,#2563EB 100%);-webkit-background-clip:text;background-clip:text;color:transparent;}
 .hero .lede{font-size:18.5px;max-width:700px;text-align:center;}
+.pv-open{display:inline-flex;align-items:center;gap:10px;margin:-8px auto 0;background:none;border:0;color:var(--ntext-2);font:600 14.5px var(--body);cursor:pointer;padding:6px 10px;border-radius:999px;transition:color .2s}
+.pv-open:hover{color:#fff}
+.pv-ic{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--accent);box-shadow:0 0 0 6px rgba(37,99,235,.18);transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s}
+.pv-ic svg{margin-left:2px}
+.pv-open:hover .pv-ic{transform:scale(1.08);box-shadow:0 0 0 9px rgba(37,99,235,.22)}
+.pv{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:20px;background:rgba(3,7,15,.82);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+.pv.on{opacity:1;visibility:visible;transition:opacity .25s}
+.pv-box{position:relative;width:min(1100px,100%);aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#050A14;box-shadow:0 40px 120px -20px rgba(0,0,0,.8);transform:scale(.96);transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.pv.on .pv-box{transform:none}
+.pv-box video{width:100%;height:100%;display:block}
+.pv-x{position:absolute;top:-2px;right:0;transform:translateY(-110%);background:none;border:0;color:#fff;font:600 14px var(--body);cursor:pointer;padding:8px 4px;opacity:.8}
+.pv-x:hover{opacity:1}
+.pv-wrap{position:relative;width:min(1100px,100%)}
 .hero-cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:6px;}
 .hero-meta{display:flex;gap:22px;flex-wrap:wrap;justify-content:center;font-size:13px;color:var(--ntext-3);}
 .hero-meta span{display:inline-flex;align-items:center;gap:8px;}
@@ -844,6 +857,7 @@ body{animation:none!important;}
         <a href="https://calendly.com/ekonrei/ekoncrm" target="_blank" rel="noopener" class="btn btn-p">Book a Demo <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a href="checkout.html" class="btn btn-o">Start EKON CRM</a>
       </div>
+      <button type="button" class="pv-open rv d3" id="pvOpen" aria-haspopup="dialog"><span class="pv-ic"><svg width="12" height="12" viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l13-7.5z"/></svg></span>Watch the 57-second demo</button>
       <div class="hero-proof rv d4">
         <a href="#results" class="hp-avs" aria-label="See real payouts from EKON users"><i style="--c:#4C8DFF">A</i><i style="--c:#22B8F0">B</i><i style="--c:#10B981">J</i><i style="--c:#F5A524">N</i><i style="--c:#A78BFA">I</i><i style="--c:#F472B6">L</i><i style="--c:#34D399">I</i></a>
         <div class="hp-t"><b>$101,525 paid out</b> to 7 EKON users <a href="#results">See the proof →</a></div>
@@ -2142,6 +2156,19 @@ document.querySelectorAll('[data-viz]').forEach(el=>vo.observe(el));
 <script>var d=document,w="https://www.makeform.ai/widgets/embed.js",v=function(){"undefined"!=typeof MakeForm?(MakeForm.loadEmbeds&&MakeForm.loadEmbeds(),MakeForm.loadPopups&&MakeForm.loadPopups(),MakeForm.loadSliders&&MakeForm.loadSliders()):d.querySelectorAll("iframe[data-makeform-src]:not([src])").forEach((function(e){e.src=e.dataset.makeformSrc}))};var mfGo=function(){if(window._mfL)return;window._mfL=1;if("undefined"!=typeof MakeForm)v();else if(d.querySelector('script[src="'+w+'"]')==null){var s=d.createElement("script");s.src=w,s.onload=v,s.onerror=v,d.body.appendChild(s);}};/* load the form widget after the page is idle or on first interaction, so it never slows the first paint */["pointerdown","keydown","scroll","touchstart"].forEach(function(e){addEventListener(e,mfGo,{once:true,passive:true});});addEventListener("load",function(){window.requestIdleCallback?requestIdleCallback(mfGo,{timeout:4000}):setTimeout(mfGo,4000);});
 // fallback: if the widget did not load, open the form directly in a new tab
 document.querySelectorAll('.makeform-popup-trigger').forEach(function(b){b.addEventListener('click',function(){setTimeout(function(){if("undefined"==typeof MakeForm)window.open("https://makeform.ai/e/shXT2D1r","_blank","noopener");},400);});});
+</script>
+<div class="pv" id="pv" role="dialog" aria-modal="true" aria-label="EKON CRM product demo">
+  <div class="pv-wrap"><button type="button" class="pv-x" id="pvX" aria-label="Close video">Close ✕</button>
+  <div class="pv-box"><video id="pvV" controls playsinline preload="none" poster="img/ekon-promo-poster.webp"><source src="img/ekon-promo.mp4" type="video/mp4"></video></div></div>
+</div>
+<script>
+(()=>{const m=document.getElementById('pv'),v=document.getElementById('pvV'),o=document.getElementById('pvOpen'),x=document.getElementById('pvX');if(!m||!o)return;
+const open=()=>{m.classList.add('on');document.body.style.overflow='hidden';try{v.currentTime=0;}catch(e){}const p=v.play();if(p&&p.catch)p.catch(()=>{});x.focus();};
+const close=()=>{m.classList.remove('on');document.body.style.overflow='';v.pause();o.focus();};
+o.addEventListener('click',open);x.addEventListener('click',close);
+m.addEventListener('click',e=>{if(e.target===m||e.target.classList.contains('pv-wrap'))close();});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('on'))close();});
+v.addEventListener('ended',()=>setTimeout(close,1200));})();
 </script>
 </body>
 </html>
