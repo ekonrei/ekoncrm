@@ -81,3 +81,60 @@ html .bx,html .pc,html .sb-f,html .ev{transition:transform .35s var(--ease-out,c
 /* footer with four link columns */
 html .foot-cols{grid-template-columns:repeat(4,1fr);}
 @media(max-width:820px){html .foot-cols{grid-template-columns:1fr 1fr;}}
+
+/* ================= smoothness layer (Dec 4, 2026) =================
+   Shared motion and finish for every page. Transform and opacity only,
+   so it stays on the GPU. Scroll-linked parts are progressive: browsers
+   without scroll timelines simply show the finished state. */
+:root{interpolate-size:allow-keywords;--ease-s:cubic-bezier(.22,1,.36,1);}
+html{scroll-behavior:smooth;scroll-padding-top:92px;}
+
+/* reveals: a little more travel, a longer and softer landing */
+html .rv:not(.on){transform:translateY(22px) scale(.992);}
+html .fx:not(.on){transform:translateY(18px);}
+html .rv,html .fx{transition:opacity .8s var(--ease-s),transform .8s var(--ease-s)!important;}
+html .rv.d1{transition-delay:.07s!important}html .rv.d2{transition-delay:.14s!important}html .rv.d3{transition-delay:.21s!important}html .rv.d4{transition-delay:.28s!important}
+
+/* headline accent: the gradient drifts slowly */
+html .hero h1 em,html .h2 em{background-size:220% 100%!important;animation:ekGrad 9s ease-in-out infinite alternate;}
+@keyframes ekGrad{from{background-position:0% 50%;}to{background-position:100% 50%;}}
+
+/* buttons: arrow nudges, press feels springy */
+html .btn svg{transition:transform .3s var(--ease-s);}
+html .btn:hover svg{transform:translateX(3px);}
+html .btn{transition:transform .3s var(--ease-s),box-shadow .35s var(--ease-s),background .25s,border-color .25s,color .25s!important;}
+
+/* cards: one consistent lift, plus a light that follows the pointer */
+html .sb-f,html .gs,html .px-card,html .pz-card,html .cb,html .fq,html .tl2{transition:transform .45s var(--ease-s),box-shadow .45s var(--ease-s),border-color .3s!important;}
+html .sb-f:hover,html .gs:hover,html .pz-card:hover,html .cb:hover{transform:translateY(-4px);box-shadow:var(--shadow-3);}
+html .glow-c{position:relative;}
+html .glow-c::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(76,141,255,.12),transparent 45%);opacity:0;transition:opacity .4s;}
+html .glow-c:hover::after{opacity:1;}
+
+/* a thin beam of light travels around the product windows */
+@property --ek-a{syntax:"<angle>";inherits:false;initial-value:0deg;}
+html .cc::after,html .sb-frame::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:5;
+  background:conic-gradient(from var(--ek-a),transparent 0 72%,rgba(76,141,255,.0) 74%,#4C8DFF 86%,#38C6F4 92%,transparent 96%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  animation:ekBeam 7s linear infinite;}
+@keyframes ekBeam{to{--ek-a:360deg;}}
+html .off .cc::after,html .off .sb-frame::after{animation-play-state:paused;}
+
+/* product windows settle into place as you scroll to them */
+@supports (animation-timeline:view()){
+  html .sb-frame,html .sb-safe,html .px-main{animation:ekSettle linear both;animation-timeline:view();animation-range:entry 0% cover 32%;}
+  @keyframes ekSettle{from{opacity:.55;transform:perspective(1600px) rotateX(7deg) scale(.95);}to{opacity:1;transform:none;}}
+  html .sb-frame.rv,html .sb-safe.rv,html .px-main.rv{opacity:1;}
+}
+
+/* FAQ answers slide open */
+html details.fq::details-content{block-size:0;overflow:clip;transition:block-size .4s var(--ease-s),content-visibility .4s allow-discrete;}
+html details.fq[open]::details-content{block-size:auto;}
+html .fq summary i{transition:transform .35s var(--ease-s),background .25s,border-color .25s,color .25s;}
+
+/* phones: keep it light */
+@media(max-width:760px),(pointer:coarse){
+  html .cc::after,html .sb-frame::after{display:none;}
+  html .hero h1 em,html .h2 em{animation:none;}
+  html .sb-frame,html .sb-safe,html .px-main{animation:none;}
+}
