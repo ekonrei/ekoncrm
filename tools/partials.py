@@ -3,7 +3,7 @@ import html as _h
 
 SITE = 'https://ekoncrm.com'
 DEMO = 'https://calendly.com/ekonrei/ekoncrm'
-V = '20261204b'  # bump to refresh cached css/js
+V = '20261204c'  # bump to refresh cached css/js
 
 ARR = '<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 
@@ -123,7 +123,7 @@ def footer(meta):
         <li><a href="terms.html">Terms</a></li>
       </ul></div>
     </div>
-    <div class="foot-b"><span>© 2026 EKON Software LLC. All rights reserved.</span><span>Built for real estate wholesalers.</span></div>
+    <div class="foot-b"><span>© 2026 EKON Software LLC. All rights reserved.</span><span>Built on GoHighLevel · Built for real estate wholesalers.</span></div>
   </div>
   <div class="foot-mark" aria-hidden="true">EKON</div>
 </footer>
@@ -132,6 +132,8 @@ def footer(meta):
 
 def page(name, meta, body):
     body = body.replace('{{DEMO}}', DEMO).replace('{{ARR}}', ARR)
+    if meta.get('bare'):
+        return head(name, meta) + '<body>\n' + body.strip() + '\n' + meta.get('tail', '') + '</body>\n</html>\n'
     return head(name, meta) + '<body>\n' + nav(name) + '<main>\n' + body.strip() + '\n</main>\n' + footer(meta) + (meta.get('tail', '')) + '</body>\n</html>\n'
 
 
