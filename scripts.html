@@ -544,5 +544,6 @@ document.querySelectorAll('[data-rate]').forEach(e=>{e.textContent=EKON_RATES[e.
 document.querySelectorAll('.scard .cp').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.t);b.textContent='Copied';b.classList.add('ok');setTimeout(()=>{b.textContent='Copy script';b.classList.remove('ok');},1600);}catch(e){}}));
 document.querySelectorAll('[data-dl]').forEach(a=>a.addEventListener('click',()=>{try{gtag('event','scripts_download',{page_path:location.pathname});}catch(e){}}));
 </script>
+<script src="site.js" defer></script>
 </body>
 </html>

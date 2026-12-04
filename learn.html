@@ -529,5 +529,6 @@ document.querySelectorAll('[data-rate]').forEach(e=>{e.textContent=EKON_RATES[e.
 (function(){const ch=[...document.querySelectorAll('.vchip')],cs=[...document.querySelectorAll('.vcard')];
 ch.forEach(b=>b.addEventListener('click',()=>{ch.forEach(x=>x.setAttribute('aria-pressed',x===b));const c=b.dataset.c;cs.forEach(v=>{v.classList.toggle('hid',c!=='all'&&v.dataset.c!==c);v.classList.add('on');});}));})();
 </script>
+<script src="site.js" defer></script>
 </body>
 </html>
