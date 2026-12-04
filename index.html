@@ -1015,7 +1015,7 @@ body{animation:none!important;}
 .sb-dots{display:flex;gap:6px}.sb-dots i{width:10px;height:10px;border-radius:50%;background:var(--line-2);}
 .sb-url{flex:1;max-width:360px;margin:0 auto;height:24px;border-radius:7px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:var(--ink-3);font-weight:500;}
 .sb-url svg{color:var(--ok);}
-.sb-vid{position:relative;aspect-ratio:1280/800;background:#F7F9FC;cursor:pointer;}
+.sb-vid{position:relative;aspect-ratio:16/9;background:#F7F9FC;cursor:pointer;}
 .sb-vid video,.sb-vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
 .sb-play{position:absolute;left:50%;top:50%;translate:-50% -50%;display:flex;align-items:center;gap:10px;padding:14px 22px 14px 16px;border-radius:999px;border:0;background:rgba(8,16,31,.88);color:#fff;font:700 15px var(--body);cursor:pointer;box-shadow:0 16px 40px -10px rgba(8,16,31,.5);transition:transform .2s var(--ease-out),opacity .25s,background .2s;backdrop-filter:blur(6px);}
 .sb-play{white-space:nowrap;}
@@ -1273,17 +1273,14 @@ addEventListener('DOMContentLoaded',function(){
     <div class="sb-frame rv" id="sbFrame">
       <div class="sb-bar"><div class="sb-dots"><i></i><i></i><i></i></div><div class="sb-url"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>EKON CRM · Send Blast</div><div style="width:42px"></div></div>
       <div class="sb-vid" id="sbVid">
-        <video id="sbVideo" muted playsinline preload="none" poster="img/send-blast-poster.webp" aria-label="Send Blast demo video: overview, uploading a list, campaigns, contacts, numbers, templates, follow-ups and settings">
-          <source src="img/send-blast-demo.mp4" type="video/mp4">
+        <video id="sbVideo" playsinline preload="none" poster="img/send-blast-poster.webp?v=2" aria-label="EKON Send Blast demo video with voiceover: uploading a list, queueing a blast and the opt-out brake">
+          <source src="img/send-blast-demo.mp4?v=2" type="video/mp4">
         </video>
-        <button type="button" class="sb-play" id="sbPlay" aria-label="Play the Send Blast demo"><span><svg width="12" height="12" viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l13-7.5z"/></svg></span>Watch the 90-second demo</button>
+        <button type="button" class="sb-play" id="sbPlay" aria-label="Play the Send Blast demo"><span><svg width="12" height="12" viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l13-7.5z"/></svg></span>Watch the 80-second demo</button>
         <div class="sb-prog" aria-hidden="true"><b id="sbProg"></b></div>
       </div>
     </div>
-    <div class="sb-ch rv d3" id="sbCh" role="group" aria-label="Jump to a part of the demo">
-      <button type="button" data-t="0">Overview</button><button type="button" data-t="22">Upload &amp; clean</button><button type="button" data-t="45">Campaigns</button><button type="button" data-t="52">Contacts</button><button type="button" data-t="58">Numbers</button><button type="button" data-t="62">Templates</button><button type="button" data-t="70">Follow-ups</button><button type="button" data-t="74">Settings</button>
-    </div>
-    <p class="sb-note">Demo account with sample data. Names and numbers are made up.</p>
+    <p class="sb-note">Plays with sound. Demo account with sample data. Names and numbers are made up.</p>
 
     <div class="sb-grid">
       <div class="sb-f"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></i><h3>Upload a list, it cleans itself</h3><p>Drop in a CSV from any list source. Send Blast maps the columns and scrubs the list before a single text goes out.</p>
@@ -1347,18 +1344,18 @@ addEventListener('DOMContentLoaded',function(){
   if(!box||!v)return;
   let user=false;
   const go=t=>{if(v.preload!=='auto'){v.preload='auto';}if(t!=null){const seek=()=>{v.currentTime=t;};v.readyState>=1?seek():v.addEventListener('loadedmetadata',seek,{once:true});}v.play().catch(()=>{});};
-  play.addEventListener('click',e=>{e.stopPropagation();user=true;v.muted=true;go(null);});
+  play.addEventListener('click',e=>{e.stopPropagation();user=true;v.muted=false;go(null);});
   box.addEventListener('click',()=>{if(!box.classList.contains('playing')){user=true;go(null);}else{v.pause();}});
   v.addEventListener('play',()=>box.classList.add('playing'));
   v.addEventListener('pause',()=>box.classList.remove('playing'));
-  v.addEventListener('ended',()=>{v.currentTime=0;v.play().catch(()=>{});});
+  v.addEventListener('ended',()=>{v.currentTime=0;v.pause();user=false;});
   ch.forEach(b=>b.addEventListener('click',()=>{user=true;go(+b.dataset.t);}));
   // progress bar + active chapter, drawn each frame while playing
   const tick=()=>{if(v.duration){prog.style.transform='scaleX('+(v.currentTime/v.duration)+')';let a=0;ch.forEach((b,i)=>{if(v.currentTime>=+b.dataset.t-.05)a=i;});ch.forEach((b,i)=>b.classList.toggle('on',i===a&&(box.classList.contains('playing')||v.currentTime>0)));}if(!v.paused)requestAnimationFrame(tick);};
   v.addEventListener('play',()=>requestAnimationFrame(tick));v.addEventListener('seeked',tick);
   // autoplay (muted) on desktop when it scrolls into view; pause when it leaves
   const auto=!LITE&&!(navigator.connection&&navigator.connection.saveData);
-  new IntersectionObserver(es=>{const on=es[0].isIntersecting;if(on&&(auto||user))go(null);else if(!on&&!v.paused)v.pause();},{threshold:.45}).observe(box);
+  new IntersectionObserver(es=>{const on=es[0].isIntersecting;if(!on&&!v.paused)v.pause();},{threshold:.45}).observe(box);
 })();
 // account health card: a calm loop that shows the guard stepping in
 (function(){
