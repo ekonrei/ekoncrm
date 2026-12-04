@@ -112,7 +112,7 @@
   /* ---- lead sources: beams take turns ---- */
   (function(){
     var flow=$('.flow');if(!flow)return;
-    var src=$$('.src',flow), beams=$$('.bm-l',flow), lab=$('#hubSrc'), names=['SMS List','PPC Form','Inbound Call','Cold Call'], i=0, t=null;
+    var src=$$('.src',flow), beams=$$('.bm-l',flow), lab=$('#hubSrc'), names=['SMS List','PPC Form','Cold Call'], i=0, t=null;
     function go(k){i=k%src.length;src.forEach(function(s,j){s.classList.toggle('on',j===i);});beams.forEach(function(b,j){b.classList.toggle('on',j===i);});
       if(lab){lab.style.opacity=0;setTimeout(function(){lab.textContent='Source: '+names[i];lab.style.opacity=1;},220);}}
     src.forEach(function(s,j){s.addEventListener('pointerenter',function(){go(j);});});

@@ -3,7 +3,7 @@ import html as _h
 
 SITE = 'https://ekoncrm.com'
 DEMO = 'https://calendly.com/ekonrei/ekoncrm'
-V = '20261204c'  # bump to refresh cached css/js
+V = '20261204d'  # bump to refresh cached css/js
 
 ARR = '<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 
