@@ -82,8 +82,8 @@
     var board=$('.board');if(!board)return;
     var cols=$$('.col',board), mv=$('.deal.mv',board), toast=$('.app-toast span');
     if(!mv||cols.length<2)return;
-    var notes=['Seller replied to your blast. Card created in New Lead.','No answer yet. Follow-up texts are running.','Seller qualified. Assigned to your acquisitions rep.','Offer sent. Awaiting the seller\'s decision.','Seller accepted. Contract out for signature.','Signed. Deal handed to Dispositions.'];
-    var subs=['Replied 2m ago','Attempt 2 of 5','Motivated · vacant','Offer $98,000','Awaiting signature','Signed · verified'];
+    var notes=['New lead in. Source stamped, card created in New Lead.','Seller qualified. Date stamped and assigned to your acquisitions rep.','Offer made. Awaiting the seller\'s decision.','No answer on the offer. Follow-up is running on its own.','Seller accepted. Contract out for signature.','Signed. Under contract and handed to Dispositions.'];
+    var subs=['SMS · replied 2m ago','Motivated · vacant','Offer $98,000','Follow-up 1 sent','Out for signature','Signed · verified'];
     var i=0;
     function step(){
       var next=(i+1)%cols.length;
@@ -107,6 +107,16 @@
       if(es[0].isIntersecting){if(!timer)timer=setInterval(step,2600);}
       else{clearInterval(timer);timer=null;}
     },{threshold:.25}).observe(board);
+  })();
+
+  /* ---- lead sources: beams take turns ---- */
+  (function(){
+    var flow=$('.flow');if(!flow)return;
+    var src=$$('.src',flow), beams=$$('.bm-l',flow), lab=$('#hubSrc'), names=['SMS List','PPC Form','Inbound Call','Cold Call'], i=0, t=null;
+    function go(k){i=k%src.length;src.forEach(function(s,j){s.classList.toggle('on',j===i);});beams.forEach(function(b,j){b.classList.toggle('on',j===i);});
+      if(lab){lab.style.opacity=0;setTimeout(function(){lab.textContent='Source: '+names[i];lab.style.opacity=1;},220);}}
+    src.forEach(function(s,j){s.addEventListener('pointerenter',function(){go(j);});});
+    new IntersectionObserver(function(es){if(es[0].isIntersecting){if(!t)t=setInterval(function(){go(i+1);},2200);}else{clearInterval(t);t=null;}},{threshold:.2}).observe(flow);
   })();
 
   /* ---- platform story: sticky stage on desktop ---- */
@@ -215,10 +225,10 @@
     var ck='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.4l3 3 6-6.4"/></svg>';
     var script=[
       ['me','Marcus just texted in about 1208 Pine Hollow Dr. Work the lead.'],
-      ['act','<b>Ran comps</b> · 3 sold within 0.5 mi'],
-      ['act','<b>Wrote a note</b> on the contact: roof leak, wants out soon'],
-      ['act','<b>Moved the deal</b> to Qualified'],
-      ['act','<b>Texted Marcus back</b> and asked for a call time'],
+      ['act','<b>Ran comps</b> · 3 sold within 0.5 mi','comps'],
+      ['act','<b>Wrote a note</b> on the contact: roof leak, wants out soon','note'],
+      ['act','<b>Moved the deal</b> to Qualified','move'],
+      ['act','<b>Texted Marcus back</b> and asked for a call time','text'],
       ['ai','Done. Marcus is in Qualified with comps and a note. He wants a call this afternoon, so I alerted your rep. The offer stays with your team.']
     ];
     var timers=[];
@@ -227,21 +237,37 @@
       $$('[data-ai-logo]').forEach(function(e){e.innerHTML='<svg aria-hidden="true"><use href="#lg-'+ai+'"/></svg>';});
     }
     function play(){
-      timers.forEach(clearTimeout);timers=[];body.innerHTML='';
+      timers.forEach(clearTimeout);timers=[];body.innerHTML='';$$('.aix-acts li').forEach(function(l){l.classList.remove('done');});
       script.forEach(function(s,k){
         var el=d.createElement('div');el.className='msg '+s[0];
         el.innerHTML=(s[0]==='act'?ck+'<span>'+s[1]+'</span>':s[1]);
         body.appendChild(el);
         if(RM){el.classList.add('in');return;}
-        timers.push(setTimeout(function(){el.classList.add('in');},400+k*850));
+        timers.push(setTimeout(function(){el.classList.add('in');if(s[2]){var a=$('.aix-acts li[data-k="'+s[2]+'"]');if(a)a.classList.add('done');}},400+k*850));
       });
       if(!RM)timers.push(setTimeout(function(){if(seen)play();},400+script.length*850+5200));
     }
     var seen=false;
     btns.forEach(function(b){b.addEventListener('click',function(){ai=b.dataset.ai;btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});brand();play();});});
     brand();
-    if('IntersectionObserver' in w){new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v&&!seen){seen=true;play();}else if(!v&&seen){seen=false;timers.forEach(clearTimeout);$$('.msg',body).forEach(function(m){m.classList.add('in');});}},{threshold:.35}).observe(chat);}
+    if('IntersectionObserver' in w){new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v&&!seen){seen=true;play();}else if(!v&&seen){seen=false;timers.forEach(clearTimeout);$$('.msg',body).forEach(function(m){m.classList.add('in');});['comps','note','move','text'].forEach(function(k){var a=$('.aix-acts li[data-k="'+k+'"]');if(a)a.classList.add('done');});}},{threshold:.35}).observe(chat);}
     else play();
+  })();
+
+  /* ---- lesson filter ---- */
+  $$('.filter .tab').forEach(function(b){
+    b.addEventListener('click',function(){
+      var c=b.dataset.c;
+      $$('.filter .tab').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+      $$('.lesson').forEach(function(l){l.classList.toggle('hide',c!=='all'&&l.dataset.c!==c);l.classList.add('in');});
+    });
+  });
+
+  /* ---- affiliate earnings calculator ---- */
+  (function(){
+    var s=$('#slider'),r=$('#refOut'),t=$('#totOut');if(!s||!t)return;
+    function run(){s.style.setProperty('--p',((s.value-s.min)/(s.max-s.min)*100)+'%');r.textContent=s.value;t.textContent='$'+(s.value*25).toLocaleString('en-US');}
+    s.addEventListener('input',run);run();
   })();
 
   /* ---- faq accordions ---- */
