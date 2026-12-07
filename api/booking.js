@@ -6,13 +6,13 @@ const API = 'https://api.calendly.com';
 
 async function cal(path, token) {
   const r = await fetch(path.startsWith('http') ? path : API + path, { headers: { Authorization: 'Bearer ' + token } });
-  if (!r.ok) throw new Error('calendly ' + r.status);
+  if (!r.ok) throw new Error('calendly ' + r.status + ' on ' + (path.startsWith('http') ? 'invitees' : path.split('?')[0]));
   return r.json();
 }
 
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
-  const token = process.env.CALENDLY_TOKEN;
+  const token = String(process.env.CALENDLY_TOKEN || '').trim().replace(/^Bearer\s+/i, '');
   if (!token) return res.status(200).json({ ok: false, reason: 'not_configured' });
   const q = req.query || {};
   const uuid = String(q.invitee_uuid || '').trim();
@@ -45,6 +45,6 @@ module.exports = async (req, res) => {
     }
     return res.status(200).json({ ok: false, reason: 'not_found' });
   } catch (e) {
-    return res.status(200).json({ ok: false, reason: 'error' });
+    return res.status(200).json({ ok: false, reason: 'error', detail: String(e && e.message || e).slice(0, 80) });
   }
 };
