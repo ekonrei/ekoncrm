@@ -552,7 +552,7 @@ body{animation:none!important;}
         <fieldset class="llc" id="llcF"><legend>Do you have an LLC? <i>*</i></legend>
           <p class="llc-s">Texting needs a registered business for carrier (A2P) registration.</p>
           <label class="llc-o"><input type="radio" name="llc" value="yes" required><span><b>Yes, I have an LLC</b><small>No setup fee.</small></span></label>
-          <label class="llc-o"><input type="radio" name="llc" value="no"><span><b>No, I don't have an LLC</b><small>A one-time <strong>$100 setup fee</strong> is added and our team handles your texting registration. After you log in, just reach out to support inside your CRM.</small></span></label>
+          <label class="llc-o"><input type="radio" name="llc" value="no"><span><b>No, I don't have an LLC</b><small>There's a one-time <strong>$100 setup fee</strong>, paid when you reach out to support inside your CRM after you log in. Our team handles your texting registration. Nothing extra is charged today.</small></span></label>
           <span class="err">Pick one to continue.</span>
         </fieldset>
         <div style="margin-top:20px;"><label class="agree" id="agreeL"><input type="checkbox" id="agree" required><span>I agree to the <a href="terms.html" target="_blank">Terms of Use</a> and <a href="privacy.html" target="_blank">Privacy Policy</a>, and understand SMS and calling are billed separately as used.</span></label></div>
@@ -647,9 +647,7 @@ document.querySelectorAll('[data-rate]').forEach(e=>{e.textContent=EKON_RATES[e.
 })();
 
 const PLANS = {"crm": {"name": "EKON CRM", "k": "All-in-One Wholesale CRM", "for": "Built for you, protected, and ready to run.", "monthly": 125, "yearly": 1250, "setupM": 0, "setupY": 0, "setupLabel": "Setup & build", "stripe": {"monthly": "https://buy.stripe.com/3cIaEY6qZdV9gvx2i42Nq02", "yearly": "https://buy.stripe.com/3cIaEY6qZdV9gvx2i42Nq02"}}}, WEBHOOK = "";
-/* No-LLC setup fee. Paste a Stripe Payment Link that charges the plan + a one-time $100 setup fee here.
-   Until it's filled in, no-LLC buyers go to the normal link and the $100 must be invoiced separately. */
-const NO_LLC_FEE = 100, NO_LLC_STRIPE = { monthly: "", yearly: "" };
+/* No LLC: a one-time $100 setup fee is paid later through support in the CRM, not at checkout. */
 const llcVal = () => { const r = document.querySelector('input[name="llc"]:checked'); return r ? r.value : ''; };
 let PK = 'crm', PRICE = PLANS.crm;
 const $ = s => document.querySelector(s);
@@ -665,7 +663,7 @@ function tween(el, to) { const from = el._v != null ? el._v : (parseFloat(el.tex
   const st = n => { const k = Math.min((n - t0) / 550, 1), x = 1 - Math.pow(1 - k, 3); el.textContent = fmt(Math.round(from + (to - from) * x)); if (k < 1) requestAnimationFrame(st); }; requestAnimationFrame(st); }
 const money = n => '$' + n.toLocaleString('en-US');
 function setCycle(c) {
-  cycle = c; const Y = c === 'yearly', P = PRICE, setup = (Y ? P.setupY : P.setupM) + (llcVal() === 'no' ? NO_LLC_FEE : 0), base = Y ? P.yearly : P.monthly; $('#cyc').dataset.c = c;
+  cycle = c; const Y = c === 'yearly', P = PRICE, setup = Y ? P.setupY : P.setupM, base = Y ? P.yearly : P.monthly; $('#cyc').dataset.c = c;
   document.querySelectorAll('#cyc button').forEach(b => { const on = b.dataset.c === c; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
   tween($('#ppAmt'), base); $('#ppPer').textContent = Y ? '/year' : '/month';
   const ySave = (P.monthly * 12 + P.setupM) - (P.yearly + P.setupY);
@@ -673,7 +671,7 @@ function setCycle(c) {
   $('#ppSub').innerHTML = Y ? 'Effective <b>$' + (P.yearly / 12).toFixed(2) + '/mo</b> · save <b>' + money(ySave) + '</b> your first year' : 'Month-to-month · cancel anytime';
   $('#osPlan').textContent = P.name + ' (' + (Y ? 'yearly' : 'monthly') + ')';
   $('#osPrice').textContent = money(base) + '.00';
-  $('#osSetupL').textContent = llcVal() === 'no' ? 'Setup fee (no LLC)' : P.setupLabel + (Y && !P.setupY && P.setupM ? ' (waived yearly)' : '');
+  $('#osSetupL').textContent = P.setupLabel + (Y && !P.setupY && P.setupM ? ' (waived yearly)' : '');
   $('#osSetup').innerHTML = setup ? money(setup) + '.00' : 'Included';
   tween($('#osDue'), base + setup);
   $('#osNote').textContent = (Y ? 'Then ' + money(P.yearly) + ' per year. ' : 'Then ' + money(P.monthly) + ' per month. Cancel anytime. ') + 'SMS and calling billed as you use them.';
@@ -690,7 +688,7 @@ function setPlan(k) {
 document.querySelectorAll('#psw button').forEach(b => b.addEventListener('click', () => setPlan(b.dataset.p)));
 document.querySelectorAll('#cyc button').forEach(b => b.addEventListener('click', () => setCycle(b.dataset.c)));
 try { const pv = localStorage.getItem('ekon_llc'); if (pv) { const r = document.querySelector('input[name="llc"][value="' + pv + '"]'); if (r) r.checked = true; } } catch (e) {}
-document.querySelectorAll('input[name="llc"]').forEach(r => r.addEventListener('change', () => { $('#llcF').classList.remove('bad'); try { localStorage.setItem('ekon_llc', r.value); } catch (e) {} setCycle(cycle); }));
+document.querySelectorAll('input[name="llc"]').forEach(r => r.addEventListener('change', () => { $('#llcF').classList.remove('bad'); try { localStorage.setItem('ekon_llc', r.value); } catch (e) {} }));
 setPlan(PK);
 // validation
 const okEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
@@ -724,7 +722,7 @@ $('#cof').addEventListener('submit', async e => {
   const fd = new FormData(e.target), data = {};
   fd.forEach((v, k) => { data[k] = data[k] ? data[k] + ', ' + v : v; });
   const id = 'EKON-' + Date.now().toString(36).toUpperCase() + (REF ? '-' + REF.replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40) : '');
-  Object.assign(data, { plan: PRICE.name, cycle, due_today: (cycle === 'yearly' ? PRICE.yearly + PRICE.setupY : PRICE.monthly + PRICE.setupM) + (llcVal() === 'no' ? NO_LLC_FEE : 0), has_llc: llcVal(), checkout_id: id, affiliate: REF, rewardful_referral: (window.Rewardful && Rewardful.referral) || '', page: location.href, submitted_at: new Date().toISOString() });
+  Object.assign(data, { plan: PRICE.name, cycle, due_today: (cycle === 'yearly' ? PRICE.yearly + PRICE.setupY : PRICE.monthly + PRICE.setupM) , has_llc: llcVal(), checkout_id: id, affiliate: REF, rewardful_referral: (window.Rewardful && Rewardful.referral) || '', page: location.href, submitted_at: new Date().toISOString() });
   try { localStorage.setItem('ekon_checkout', JSON.stringify({ name: data.name, email: data.email, cycle, plan: PRICE.name, id })); } catch (err) {}
   saveLead(data);
   if (WEBHOOK) { try { await Promise.race([fetch(WEBHOOK, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(data) }), new Promise(r => setTimeout(r, 2500))]); } catch (err) {} }
@@ -733,7 +731,7 @@ $('#cof').addEventListener('submit', async e => {
   const rw = await new Promise(res => { let done = false; const fin = v => { if (!done) { done = true; res(v); } };
     try { if (window.Rewardful && Rewardful.referral) return fin(Rewardful.referral); if (typeof rewardful === 'function') rewardful('ready', () => fin(window.Rewardful && Rewardful.referral)); } catch (err) {}
     setTimeout(() => fin(window.Rewardful && Rewardful.referral), 1200); });
-  const u = new URL((llcVal() === 'no' && NO_LLC_STRIPE[cycle]) || PRICE.stripe[cycle]); u.searchParams.set('prefilled_email', data.email); u.searchParams.set('client_reference_id', (rw || id).slice(0, 200));
+  const u = new URL(PRICE.stripe[cycle]); u.searchParams.set('prefilled_email', data.email); u.searchParams.set('client_reference_id', (rw || id).slice(0, 200));
   location.href = u.toString();
 });
 

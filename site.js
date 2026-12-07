@@ -30,7 +30,7 @@
     bg.innerHTML='<div class="llc-m"><div class="llc-k">Before you book</div><h3>Do you have an LLC?</h3>'
       +'<p>Texting from EKON CRM needs a registered business for carrier (A2P) registration. Pick one to continue.</p>'
       +'<label class="llc-o"><input type="radio" name="llcq" value="yes"><div><b>Yes, I have an LLC</b><span>No setup fee.</span></div></label>'
-      +'<label class="llc-o"><input type="radio" name="llcq" value="no"><div><b>No, I don’t have an LLC</b><span>A one-time <strong style="color:#fff">$100 setup fee</strong> is added and our team handles your texting registration. After you log in, just reach out to support inside your CRM.</span></div></label>'
+      +'<label class="llc-o"><input type="radio" name="llcq" value="no"><div><b>No, I don’t have an LLC</b><span>There’s a one-time <strong style="color:#fff">$100 setup fee</strong>, paid when you reach out to support inside your CRM after you sign up. Our team handles your texting registration.</span></div></label>'
       +'<div class="llc-a"><button type="button" class="x">Cancel</button><button type="button" class="go" disabled>Continue to booking</button></div></div>';
     document.body.appendChild(bg);requestAnimationFrame(function(){bg.classList.add('on');});
     var go=bg.querySelector('.go'),val='';
