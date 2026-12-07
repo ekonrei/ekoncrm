@@ -328,6 +328,39 @@ body{display:flex;flex-direction:column;min-height:100vh;background:var(--night)
 .dprep p{font-size:15.5px;color:#fff;line-height:1.55;}
 .dbtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
 @media(max-width:560px){.dcard{padding:40px 22px;}.dbtns .btn{width:100%;}}
+/* booking ticket */
+.tix{text-align:left;border:1px solid var(--nline-2);border-radius:20px;background:linear-gradient(180deg,rgba(37,99,235,.10),rgba(255,255,255,.02));margin:0 0 26px;overflow:hidden;}
+.tix-top{display:flex;align-items:center;gap:18px;padding:22px 22px 18px;border-bottom:1px dashed var(--nline-2);}
+.tix-cal{flex-shrink:0;width:64px;border-radius:14px;overflow:hidden;background:#fff;text-align:center;box-shadow:0 10px 24px -12px rgba(0,0,0,.6);}
+.tix-cal span{display:block;background:var(--accent);color:#fff;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.16em;padding:4px 0;}
+.tix-cal b{display:block;font-family:var(--display);font-size:28px;font-weight:700;color:var(--ink);line-height:1;padding:8px 0 9px;font-variant-numeric:tabular-nums;}
+.tix-when{flex:1;min-width:0;}
+.tix-when b{display:block;font-family:var(--display);font-size:20px;font-weight:700;color:#fff;letter-spacing:-.02em;}
+.tix-when span{display:block;font-size:15px;color:var(--ntext-2);margin-top:3px;font-variant-numeric:tabular-nums;}
+.tix-cd{flex-shrink:0;text-align:right;}
+.tix-cd small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ntext-3);}
+.tix-cd b{display:block;font-family:var(--display);font-size:17px;color:var(--ok-2);margin-top:3px;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.tix-rows{padding:8px 22px;}
+.tix-r{display:grid;grid-template-columns:120px 1fr;gap:14px;padding:11px 0;border-bottom:1px solid var(--nline);font-size:14.5px;}
+.tix-r:last-child{border-bottom:0;}
+.tix-k{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ntext-3);padding-top:3px;}
+.tix-v{color:#fff;word-break:break-word;}
+.tix-v a{color:var(--accent-2);font-weight:600;}
+.gm{display:inline-flex;align-items:center;gap:7px;font-weight:600;}
+.gm svg{color:var(--ok-2);}
+.tix-note{color:var(--ntext-2);}
+.tix-act{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:16px 22px 20px;border-top:1px solid var(--nline);}
+.tix-act .btn{padding:13px 22px;}
+.addc{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.addc-k{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ntext-3);margin-right:4px;}
+.addc a{font-size:13px;font-weight:600;color:var(--ntext);border:1px solid var(--nline-2);border-radius:100px;padding:7px 12px;transition:border-color .2s,background .2s;}
+.addc a:hover{border-color:#fff;background:rgba(255,255,255,.05);}
+.tix-foot{padding:13px 22px;background:rgba(255,255,255,.02);border-top:1px solid var(--nline);font-size:13.5px;color:var(--ntext-2);}
+.tix-foot a{color:var(--accent-2);font-weight:600;}
+.dprep ul{list-style:none;display:grid;gap:10px;margin-top:4px;}
+.dprep li{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:#fff;line-height:1.5;}
+.dprep li em{flex-shrink:0;width:22px;height:22px;border-radius:7px;background:rgba(76,141,255,.16);color:var(--accent-2);font-style:normal;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+@media(max-width:560px){.tix-top{flex-wrap:wrap;}.tix-cd{width:100%;text-align:left;}.tix-r{grid-template-columns:1fr;gap:2px;}.tix-act{flex-direction:column;align-items:stretch;}.tix-act .btn{width:100%;}}
 .confetti{position:fixed;top:-12px;z-index:900;pointer-events:none;border-radius:2px;opacity:0;}
 @keyframes fall{0%{opacity:1;transform:translateY(-20px) rotate(0);}100%{opacity:0;transform:translateY(105vh) rotate(720deg);}}
 @media not all{.dst{opacity:1;transform:none;}.ck svg path{stroke-dashoffset:0;}}
@@ -363,11 +396,41 @@ body{animation:none!important;}
   <div class="dcard">
     <div class="ck"><div class="ck-r"><svg width="52" height="52" viewBox="0 0 52 52"><path d="M14 27l8 8 16-18"/></svg></div></div>
     <div class="dk">● Demo confirmed</div>
-    <h1 data-split>You're <em>booked.</em></h1>
-    <p class="dsub">Your EKON CRM demo is locked in.</p>
-    <div class="chips"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg> Calendar invite sent</span><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg> 30-minute demo</span></div>
-    <div class="dprep"><h4>Before the call</h4><p>Come ready with your current setup and the biggest thing slowing your operation down.</p></div>
-    <div class="dbtns"><a href="index.html" class="btn btn-p">Back to EKON <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <h1>You're <em>booked</em><span id="bkName"></span>.</h1>
+    <p class="dsub" id="bkSub">Your EKON CRM demo is locked in. Your calendar invite with the Google Meet link is on its way to your inbox.</p>
+
+    <div class="tix" id="bkTix" hidden>
+      <div class="tix-top">
+        <div class="tix-cal"><span id="bkMon">DEC</span><b id="bkDay">9</b></div>
+        <div class="tix-when"><b id="bkDate">Tuesday, December 9</b><span id="bkTime">2:00 – 2:30 PM</span></div>
+        <div class="tix-cd" id="bkCd" hidden><small>Starts in</small><b id="bkCdV">—</b></div>
+      </div>
+      <div class="tix-rows">
+        <div class="tix-r"><span class="tix-k">What</span><span class="tix-v" id="bkWhat">EKON CRM demo · 30 minutes</span></div>
+        <div class="tix-r"><span class="tix-k">Where</span><span class="tix-v"><span class="gm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="M15 10l7-4v12l-7-4z"/></svg>Google Meet</span> <span id="bkWhere" class="tix-note">The link is in your calendar invite.</span></span></div>
+        <div class="tix-r" id="bkWithR" hidden><span class="tix-k">With</span><span class="tix-v" id="bkWith"></span></div>
+        <div class="tix-r" id="bkEmailR" hidden><span class="tix-k">Invite sent to</span><span class="tix-v" id="bkEmail"></span></div>
+      </div>
+      <div class="tix-act">
+        <a id="bkJoin" class="btn btn-p" target="_blank" rel="noopener" hidden>Join Google Meet <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <div class="addc">
+          <span class="addc-k">Add to calendar</span>
+          <a id="bkG" target="_blank" rel="noopener">Google</a><a id="bkO" target="_blank" rel="noopener">Outlook</a><a id="bkI" download="ekon-crm-demo.ics">Apple / .ics</a>
+        </div>
+      </div>
+      <div class="tix-foot" id="bkManage" hidden>Need a different time? <a id="bkRe" target="_blank" rel="noopener">Reschedule</a> · <a id="bkCx" target="_blank" rel="noopener">Cancel</a></div>
+    </div>
+
+    <div class="chips" id="bkChips"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg> Calendar invite sent</span><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg> 30-minute demo</span><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg> Google Meet</span></div>
+
+    <div class="dprep"><h4>Before the call</h4>
+      <ul>
+        <li><em>1</em><span>Join from a computer if you can, so you can see the screen share clearly.</span></li>
+        <li><em>2</em><span>Know how you get leads today: texting, PPC, cold calling, or all three.</span></li>
+        <li><em>3</em><span>Bring the biggest thing slowing your operation down. We'll show you how EKON handles it.</span></li>
+      </ul>
+    </div>
+    <div class="dbtns"><a href="index.html" class="btn btn-o">Back to EKON</a><a href="learn.html" class="btn btn-o">Watch video lessons</a></div>
   </div>
 </main>
 <div class="dfoot">© 2026 EKON Software LLC · Talk soon.</div>
@@ -462,6 +525,53 @@ document.querySelectorAll('[data-rate]').forEach(e=>{e.textContent=EKON_RATES[e.
     c.style.width=(6+Math.random()*6)+'px';c.style.height=(8+Math.random()*8)+'px';
     document.body.appendChild(c);setTimeout(()=>c.remove(),(dur+delay)*1000+200);
   }
+})();
+</script>
+<script>
+/* Booking details: Calendly's redirect passes the time, name and email ("Pass event details to your redirected page").
+   The Meet link and reschedule/cancel links come from /api/booking when CALENDLY_TOKEN is set on Vercel. */
+(function(){
+  const q=new URLSearchParams(location.search),$=id=>document.getElementById(id);
+  const first=(q.get('invitee_first_name')||(q.get('invitee_full_name')||'').split(' ')[0]||'').trim();
+  if(first)$('bkName').textContent=', '+first.slice(0,40);
+  const s=new Date(q.get('event_start_time')||''),e0=new Date(q.get('event_end_time')||'');
+  if(isNaN(s))return;
+  const e=isNaN(e0)?new Date(s.getTime()+30*60000):e0;
+  const fD=o=>s.toLocaleDateString(undefined,o),fT=d=>d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});
+  let tz='';try{tz=s.toLocaleTimeString(undefined,{timeZoneName:'short'}).split(' ').pop();}catch(x){}
+  $('bkMon').textContent=fD({month:'short'}).toUpperCase();$('bkDay').textContent=s.getDate();
+  $('bkDate').textContent=fD({weekday:'long',month:'long',day:'numeric'});
+  $('bkTime').textContent=fT(s)+' – '+fT(e)+(tz?' '+tz:'');
+  const mins=Math.round((e-s)/60000);
+  $('bkWhat').textContent=(q.get('event_type_name')||'EKON CRM demo')+' · '+mins+' minutes';
+  const who=q.get('assigned_to');if(who){$('bkWith').textContent=who;$('bkWithR').hidden=false;}
+  const em=q.get('invitee_email');if(em){$('bkEmail').textContent=em;$('bkEmailR').hidden=false;}
+  $('bkSub').textContent='Your EKON CRM demo is locked in. Here are your details.';
+  $('bkChips').hidden=true;$('bkTix').hidden=false;
+  // countdown
+  const cd=()=>{const ms=s-Date.now();if(ms<=-mins*60000){$('bkCd').hidden=true;return;}$('bkCd').hidden=false;
+    if(ms<=0){$('bkCdV').textContent='Live now';return;}
+    const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);
+    $('bkCdV').textContent=d?d+'d '+h+'h':h?h+'h '+m+'m':m+'m';};
+  cd();setInterval(cd,30000);
+  // add to calendar
+  let join='';
+  const z=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+  const title='EKON CRM demo';
+  const setCal=()=>{const det=join?'Join Google Meet: '+join:'Google Meet link is in your Calendly invite email.';
+    $('bkG').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)+'&dates='+z(s)+'/'+z(e)+'&details='+encodeURIComponent(det)+(join?'&location='+encodeURIComponent(join):'');
+    $('bkO').href='https://outlook.live.com/calendar/0/deeplink/compose?subject='+encodeURIComponent(title)+'&startdt='+s.toISOString()+'&enddt='+e.toISOString()+'&body='+encodeURIComponent(det)+(join?'&location='+encodeURIComponent(join):'');
+    const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//EKON CRM//Demo//EN','BEGIN:VEVENT','UID:'+(q.get('invitee_uuid')||z(s))+'@ekoncrm.com','DTSTAMP:'+z(new Date()),'DTSTART:'+z(s),'DTEND:'+z(e),'SUMMARY:'+title,'DESCRIPTION:'+det.replace(/[,;]/g,'\\$&'),join?'LOCATION:'+join:'','END:VEVENT','END:VCALENDAR'].filter(Boolean).join('\r\n');
+    $('bkI').href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);};
+  setCal();
+  // Meet link + reschedule/cancel (only if the site's Calendly token is set up)
+  const uuid=q.get('invitee_uuid');
+  if(uuid&&em){fetch('/api/booking?invitee_uuid='+encodeURIComponent(uuid)+'&email='+encodeURIComponent(em)+'&start='+encodeURIComponent(s.toISOString()))
+    .then(r=>r.ok?r.json():null).then(d=>{if(!d||!d.ok)return;
+      if(d.join_url&&/^https:\/\//.test(d.join_url)){join=d.join_url;const a=$('bkJoin');a.href=join;a.hidden=false;
+        const w=$('bkWhere');w.textContent='';const l=document.createElement('a');l.href=join;l.target='_blank';l.rel='noopener';l.textContent=join.replace(/^https:\/\//,'');w.appendChild(l);setCal();}
+      if(d.reschedule_url||d.cancel_url){if(d.reschedule_url)$('bkRe').href=d.reschedule_url;else $('bkRe').hidden=true;if(d.cancel_url)$('bkCx').href=d.cancel_url;else $('bkCx').hidden=true;$('bkManage').hidden=false;}
+    }).catch(()=>{});}
 })();
 </script>
 <script src="site.js" defer></script>
