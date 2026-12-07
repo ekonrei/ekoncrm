@@ -574,7 +574,7 @@ document.querySelectorAll('[data-rate]').forEach(e=>{e.textContent=EKON_RATES[e.
   if(uuid&&em){fetch('/api/booking?invitee_uuid='+encodeURIComponent(uuid)+'&email='+encodeURIComponent(em)+'&start='+encodeURIComponent(s.toISOString()))
     .then(r=>r.ok?r.json():null).then(d=>{if(!d||!d.ok)return;
       if(d.join_url&&/^https:\/\//.test(d.join_url)){join=d.join_url;const a=$('bkJoin');a.href=join;a.hidden=false;
-        const w=$('bkWhere');w.textContent='';const l=document.createElement('a');l.href=join;l.target='_blank';l.rel='noopener';l.textContent=join.replace(/^https:\/\//,'');w.appendChild(l);setCal();}
+        const w=$('bkWhere');w.textContent='';const l=document.createElement('a');l.href=join;l.target='_blank';l.rel='noopener';l.textContent=/^https:\/\/meet\.google\.com\//.test(join)?join.replace(/^https:\/\//,''):'Open your Meet link';w.appendChild(l);setCal();}
     }).catch(()=>{});}
 })();
 </script>
