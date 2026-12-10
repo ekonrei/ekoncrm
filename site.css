@@ -139,7 +139,3 @@ html .fq summary i{transition:transform .35s var(--ease-s),background .25s,borde
   html .sb-frame,html .sb-safe,html .px-main{animation:none;}
 }
 
-/* ---------- nav: client login link ---------- */
-html .nlogin{white-space:nowrap;color:rgba(255,255,255,.8);font-size:14px;font-weight:600;padding:9px 8px;border-radius:10px;transition:color .2s,background .2s;}
-html .nlogin:hover{color:#fff;background:rgba(255,255,255,.06);}
-@media(max-width:1180px){html .nlogin{display:none;}}
