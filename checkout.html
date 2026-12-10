@@ -24,9 +24,9 @@
 <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
 
 <title>Get Started – EKON CRM</title>
-<meta name="description" content="Start EKON CRM: $125/month, no setup fee with an LLC. Done-for-you wholesale CRM with A2P handled.">
+<meta name="description" content="Start EKON CRM: $125/month or $1,250/year (save $250), no setup fee with an LLC. Done-for-you wholesale CRM with A2P handled.">
 <meta property="og:title" content="Get Started – EKON CRM">
-<meta property="og:description" content="Start EKON CRM: $125/month, no setup fee with an LLC. Done-for-you wholesale CRM with A2P handled.">
+<meta property="og:description" content="Start EKON CRM: $125/month or $1,250/year (save $250), no setup fee with an LLC. Done-for-you wholesale CRM with A2P handled.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ekoncrm.com/checkout.html">
 <meta property="og:site_name" content="EKON CRM">
@@ -336,7 +336,7 @@ body{background:var(--bg);}
 .plan h2{font-family:var(--display);font-weight:700;font-size:30px;letter-spacing:-.025em;color:#fff;margin-top:10px;}
 .plan .for{font-size:14px;color:var(--ntext-2);margin-top:4px;}
 .cyc{position:relative;display:grid;grid-template-columns:1fr 1fr;background:rgba(255,255,255,.05);border:1px solid var(--nline-2);border-radius:12px;padding:4px;margin-top:20px;}
-.cyc button{position:relative;z-index:1;border:0;background:none;font:inherit;font-size:13.5px;font-weight:700;color:var(--ntext-2);padding:10px;cursor:pointer;transition:color .3s;}
+.cyc button{position:relative;z-index:1;border:0;background:none;font:inherit;font-size:13.5px;font-weight:700;color:var(--ntext-2);padding:10px;cursor:pointer;transition:color .3s;white-space:nowrap;}
 .cyc button.on{color:#fff;}
 .cyc button em{font-style:normal;font-size:11px;font-weight:700;color:var(--ok-2);margin-left:4px;}
 .cyc i{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:9px;background:var(--accent);box-shadow:0 10px 24px -10px var(--accent);transition:transform .45s var(--ease);}
@@ -515,7 +515,7 @@ body{animation:none!important;}
     <div class="plan-k"><span id="pK">All-in-One Wholesale CRM</span><span class="stag live">Available now</span></div>
     <h2 id="pName">EKON CRM</h2>
     <p class="for" id="pFor">Built for you, protected, and ready to run.</p>
-    <div class="cyc" id="cyc" hidden data-c="monthly" role="radiogroup" aria-label="Billing">
+    <div class="cyc" id="cyc" data-c="monthly" role="radiogroup" aria-label="Billing">
       <i></i>
       <button type="button" class="on" data-c="monthly" role="radio" aria-checked="true">Monthly</button>
       <button type="button" data-c="yearly" role="radio" aria-checked="false">Yearly <em id="ySave">Save $250</em></button>
@@ -646,7 +646,7 @@ document.querySelectorAll('[data-rate]').forEach(e=>{e.textContent=EKON_RATES[e.
     hd.addEventListener('pointermove',e=>{const r=hd.getBoundingClientRect();g.style.translate=((e.clientX-r.left)/r.width-.5)*120+'px '+((e.clientY-r.top)/r.height-.5)*80+'px';});});
 })();
 
-const PLANS = {"crm": {"name": "EKON CRM", "k": "All-in-One Wholesale CRM", "for": "Built for you, protected, and ready to run.", "monthly": 125, "yearly": 1250, "setupM": 0, "setupY": 0, "setupLabel": "Setup & build", "stripe": {"monthly": "https://buy.stripe.com/3cIaEY6qZdV9gvx2i42Nq02", "yearly": "https://buy.stripe.com/3cIaEY6qZdV9gvx2i42Nq02"}}}, WEBHOOK = "";
+const PLANS = {"crm": {"name": "EKON CRM", "k": "All-in-One Wholesale CRM", "for": "Built for you, protected, and ready to run.", "monthly": 125, "yearly": 1250, "setupM": 0, "setupY": 0, "setupLabel": "Setup & build", "stripe": {"monthly": "https://buy.stripe.com/3cIaEY6qZdV9gvx2i42Nq02", "yearly": "https://buy.stripe.com/7sY4gAcPn2crbbde0M2Nq03"}}}, WEBHOOK = "";
 /* No LLC: a one-time $100 setup fee is paid later through support in the CRM, not at checkout. */
 const llcVal = () => { const r = document.querySelector('input[name="llc"]:checked'); return r ? r.value : ''; };
 let PK = 'crm', PRICE = PLANS.crm;
@@ -657,7 +657,7 @@ const qs = new URLSearchParams(location.search);
 let REF = qs.get('ref') || qs.get('am_id') || qs.get('aff') || qs.get('via') || '';
 try { if (REF) localStorage.setItem('ekon_ref', REF); else REF = localStorage.getItem('ekon_ref') || ''; } catch (e) {}
 if (REF) $('#rf').value = REF;
-let cycle = 'monthly'; // one plan: $125/month, no setup fee
+let cycle = /^(yearly|annual)$/i.test(qs.get('cycle') || '') ? 'yearly' : 'monthly';
 
 function tween(el, to) { const from = el._v != null ? el._v : (parseFloat(el.textContent.replace(/[^0-9.]/g, '')) || to); el._v = to; const t0 = performance.now();
   const st = n => { const k = Math.min((n - t0) / 550, 1), x = 1 - Math.pow(1 - k, 3); el.textContent = fmt(Math.round(from + (to - from) * x)); if (k < 1) requestAnimationFrame(st); }; requestAnimationFrame(st); }
@@ -668,7 +668,7 @@ function setCycle(c) {
   tween($('#ppAmt'), base); $('#ppPer').textContent = Y ? '/year' : '/month';
   const ySave = (P.monthly * 12 + P.setupM) - (P.yearly + P.setupY);
   $('#ySave').textContent = 'Save ' + money(ySave);
-  $('#ppSub').innerHTML = Y ? 'Effective <b>$' + (P.yearly / 12).toFixed(2) + '/mo</b> · save <b>' + money(ySave) + '</b> your first year' : 'Month-to-month · cancel anytime';
+  $('#ppSub').innerHTML = Y ? 'Effective <b>$' + (P.yearly / 12).toFixed(2) + '/mo</b> · save <b>' + money(ySave) + '</b> ' + (P.setupM > P.setupY ? 'your first year' : 'per year') : 'Month-to-month · cancel anytime';
   $('#osPlan').textContent = P.name + ' (' + (Y ? 'yearly' : 'monthly') + ')';
   $('#osPrice').textContent = money(base) + '.00';
   $('#osSetupL').textContent = P.setupLabel + (Y && !P.setupY && P.setupM ? ' (waived yearly)' : '');
