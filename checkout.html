@@ -526,7 +526,7 @@ body{animation:none!important;}
       <div class="os-r"><span id="osPlan">EKON CRM (monthly)</span><b id="osPrice">$125.00</b></div>
       <div class="os-r"><span id="osSetupL">Setup &amp; build</span><b id="osSetup">Included</b></div>
       <div class="os-t"><span>Due today</span><b id="osDue">$125</b></div>
-      <div class="os-n" id="osNote">Then $125 per month. Cancel anytime.</div>
+      <div class="os-n" id="osNote">Then $125 per month. Non-refundable · cancel anytime by email.</div>
     </div>
     <h6>What you get</h6>
     <div class="incw" data-p="crm"><ul class="inc"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg><span>Done-for-you wholesale CRM</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg><span>Every lead source, homes and land</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg><span>Acquisitions + Follow Up</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg><span>Dispositions + Buyer Blast</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg><span>KPI dashboards, Send Blast + Contract Builder</span></li></ul><div class="inc2"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg>A2P setup included</span><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg>Guided onboarding included</span></div></div>
@@ -555,7 +555,7 @@ body{animation:none!important;}
           <label class="llc-o"><input type="radio" name="llc" value="no"><span><b>No, I don't have an LLC</b><small>There's a one-time <strong>$100 setup fee</strong>, paid when you reach out to support inside your CRM after you log in. Our team handles your texting registration. Nothing extra is charged today.</small></span></label>
           <span class="err">Pick one to continue.</span>
         </fieldset>
-        <div style="margin-top:20px;"><label class="agree" id="agreeL"><input type="checkbox" id="agree" required><span>I agree to the <a href="terms.html" target="_blank">Terms of Use</a> and <a href="privacy.html" target="_blank">Privacy Policy</a>, and understand SMS and calling are billed separately as used.</span></label></div>
+        <div style="margin-top:20px;"><label class="agree" id="agreeL"><input type="checkbox" id="agree" required><span>I agree to the <a href="terms.html" target="_blank">Terms of Use</a> and <a href="privacy.html" target="_blank">Privacy Policy</a>, and understand SMS and calling are billed separately as used. <b>All payments are non-refundable.</b> Cancel anytime by emailing <a href="mailto:kaden@ekoncrm.com?subject=Cancel%20my%20EKON%20CRM%20subscription&amp;body=Please%20cancel%20my%20EKON%20CRM%20subscription.%0A%0AName%3A%20%0AAccount%20email%3A%20" style="color:inherit;text-decoration:underline">kaden@ekoncrm.com</a>.</span></label></div>
       </section>
     </div>
     <div class="wz-nav">
@@ -674,7 +674,7 @@ function setCycle(c) {
   $('#osSetupL').textContent = P.setupLabel + (Y && !P.setupY && P.setupM ? ' (waived yearly)' : '');
   $('#osSetup').innerHTML = setup ? money(setup) + '.00' : 'Included';
   tween($('#osDue'), base + setup);
-  $('#osNote').textContent = (Y ? 'Then ' + money(P.yearly) + ' per year. ' : 'Then ' + money(P.monthly) + ' per month. Cancel anytime. ') + 'SMS and calling billed as you use them.';
+  $('#osNote').textContent = (Y ? 'Then ' + money(P.yearly) + ' per year. Non-refundable. ' : 'Then ' + money(P.monthly) + ' per month. Non-refundable · cancel anytime by email. ') + 'SMS and calling billed as you use them.';
   ['#osDue', '#ppAmt'].forEach(s => { const e = $(s); e.classList.remove('flash'); void e.offsetWidth; e.classList.add('flash'); });
   try { if (/^https?:/.test(location.protocol)) { const u = new URL(location.href); u.searchParams.set('cycle', c); u.searchParams.set('plan', PK); history.replaceState(null, '', u); } } catch (err) {}
 }
