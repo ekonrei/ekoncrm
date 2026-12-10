@@ -383,7 +383,6 @@ body{animation:none!important;}
       <div><em>3</em><div><b>Use the Onboarding button if you need it</b><span>It's inside your CRM, along with the training video library.</span></div></div>
       <div><em>4</em><div><b>Unlock the client Discord</b><span>Join the EKON Discord, then use the <a href="https://ekon-discord-sync-production.up.railway.app/" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline">client claim page</a>. It checks your subscription and gives you the EKON CRM Client role.</span></div></div>
     </div>
-    <div class="ws" id="wNoLlc" hidden style="margin-top:10px"><div><em>!</em><div><b>No LLC? We'll handle your texting registration</b><span>After you log in, reach out to support inside your CRM. You'll pay the one-time $100 setup fee there, and our team takes it from there.</span></div></div></div>
     <div class="row"><a href="https://app.gohighlevel.com/" target="_blank" rel="noopener" class="btn btn-p">Log in to EKON CRM <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="https://ekon-discord-sync-production.up.railway.app/" target="_blank" rel="noopener" class="btn btn-o">Claim client Discord role</a></div>
     <p style="margin-top:16px;font-size:14px;color:var(--ntext-2)">New to the server? <a href="https://discord.gg/GQHkDfzHP2" target="_blank" rel="noopener noreferrer" style="color:#fff;text-decoration:underline">Join the Discord</a> first. No email? <a href="mailto:kaden@ekoncrm.com" style="color:#fff;text-decoration:underline">Contact us</a>.</p>
     <p class="ref" id="wRef"></p>
@@ -523,7 +522,7 @@ if(!RM&&matchMedia('(pointer:fine)').matches){
   let last=scrollY;addEventListener('scroll',()=>{const v=Math.min(Math.abs(scrollY-last),60);last=scrollY;rows.forEach(r=>{r.style.animationDuration=Math.max(8,40-v*.8)+'s';});clearTimeout(window._mqT);window._mqT=setTimeout(()=>rows.forEach(r=>r.style.animationDuration=''),300);},{passive:true});
 })();
 
-try{if(localStorage.getItem('ekon_llc')==='no')document.getElementById('wNoLlc').hidden=false;}catch(e){}
+
 try{const c=JSON.parse(localStorage.getItem('ekon_checkout')||'null');if(c&&c.name){document.getElementById('wName').textContent=', '+c.name.split(' ')[0];}
   if(c&&c.id)document.getElementById('wRef').textContent='Reference: '+c.id;}catch(e){}
 try{if(typeof gtag==='function')gtag('event','purchase',{currency:'USD'});}catch(e){}
