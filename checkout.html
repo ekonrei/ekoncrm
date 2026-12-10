@@ -24,9 +24,9 @@
 <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
 
 <title>Get Started – EKON CRM</title>
-<meta name="description" content="Start EKON CRM: $125/month or $1,250/year (save $250), no setup fee with an LLC. Done-for-you wholesale CRM with A2P handled.">
+<meta name="description" content="Start EKON CRM: $125/month or $1,250/year (save $250), no setup fee. Done-for-you wholesale CRM with A2P handled.">
 <meta property="og:title" content="Get Started – EKON CRM">
-<meta property="og:description" content="Start EKON CRM: $125/month or $1,250/year (save $250), no setup fee with an LLC. Done-for-you wholesale CRM with A2P handled.">
+<meta property="og:description" content="Start EKON CRM: $125/month or $1,250/year (save $250), no setup fee. Done-for-you wholesale CRM with A2P handled.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ekoncrm.com/checkout.html">
 <meta property="og:site_name" content="EKON CRM">
@@ -408,7 +408,7 @@ body{background:var(--bg);}
 .llc-o input{margin-top:3px;width:16px;height:16px;accent-color:var(--accent);flex-shrink:0;}
 .llc-o b{display:block;font-size:14.5px;color:var(--ink);}
 .llc-o small{display:block;font-size:12.5px;color:var(--ink-2);margin-top:2px;line-height:1.45;}
-.llc-o strong{color:var(--ink);}
+.llc-o strong{color:var(--ink);} .llc-o small a{color:var(--accent);font-weight:600;text-decoration:underline;}
 .llc .err{display:none;font-size:12px;color:#E5484D;}
 .llc.bad .err{display:block;}
 .llc.bad .llc-o{border-color:#E5484D;}
@@ -526,7 +526,7 @@ body{animation:none!important;}
       <div class="os-r"><span id="osPlan">EKON CRM (monthly)</span><b id="osPrice">$125.00</b></div>
       <div class="os-r"><span id="osSetupL">Setup &amp; build</span><b id="osSetup">Included</b></div>
       <div class="os-t"><span>Due today</span><b id="osDue">$125</b></div>
-      <div class="os-n" id="osNote">Then $125 per month. Non-refundable · cancel anytime by email.</div>
+      <div class="os-n" id="osNote">Then $125 per month, renews automatically. Non-refundable · cancel anytime by email.</div>
     </div>
     <h6>What you get</h6>
     <div class="incw" data-p="crm"><ul class="inc"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg><span>Done-for-you wholesale CRM</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg><span>Every lead source, homes and land</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg><span>Acquisitions + Follow Up</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg><span>Dispositions + Buyer Blast</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg><span>KPI dashboards, Send Blast + Contract Builder</span></li></ul><div class="inc2"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg>A2P setup included</span><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg>Guided onboarding included</span></div></div>
@@ -549,13 +549,13 @@ body{animation:none!important;}
         <div class="fld"><label for="mk">Markets you buy in <em>(optional)</em></label><input id="mk" name="markets" placeholder="e.g. Indianapolis, Memphis"></div>
         <div class="fld"><label for="rf">Referred by <em>(optional)</em></label><input id="rf" name="referred_by" placeholder="Name or affiliate code"></div>
         </div>
-        <fieldset class="llc" id="llcF"><legend>Do you have an LLC? <i>*</i></legend>
-          <p class="llc-s">Texting needs a registered business for carrier (A2P) registration.</p>
-          <label class="llc-o"><input type="radio" name="llc" value="yes" required><span><b>Yes, I have an LLC</b><small>No setup fee.</small></span></label>
-          <label class="llc-o"><input type="radio" name="llc" value="no"><span><b>No, I don't have an LLC</b><small>There's a one-time <strong>$100 setup fee</strong>, paid when you reach out to support inside your CRM after you log in. Our team handles your texting registration. Nothing extra is charged today.</small></span></label>
-          <span class="err">Pick one to continue.</span>
+        <fieldset class="llc" id="llcF"><legend>Before you start <i>*</i></legend>
+          <p class="llc-s">Carriers only approve business texting (A2P) for registered businesses.</p>
+          <label class="llc-o"><input type="checkbox" name="llc" value="yes" required><span><b>I have an LLC and an EIN that are at least 2 weeks old</b><small>Carriers check your EIN against IRS records, and a new EIN usually takes about 2 weeks to show up. Don't have one yet? <a href="https://calendly.com/ekonrei/ekoncrm" target="_blank" rel="noopener">Book a demo</a> and we'll point you in the right direction.</small></span></label>
+          <label class="llc-o"><input type="checkbox" id="a2pOk" name="a2p" value="yes" required><span><b>I understand texting approval takes 2–5 business days</b><small>We submit your A2P registration for you after checkout. Carriers usually approve it in 2–5 business days, and texting turns on once it's approved. Carrier timelines aren't guaranteed.</small></span></label>
+          <span class="err">Please check both boxes to continue.</span>
         </fieldset>
-        <div style="margin-top:20px;"><label class="agree" id="agreeL"><input type="checkbox" id="agree" required><span>I agree to the <a href="terms.html" target="_blank">Terms of Use</a> and <a href="privacy.html" target="_blank">Privacy Policy</a>, and understand SMS and calling are billed separately as used. <b>All payments are non-refundable.</b> Cancel anytime by emailing <a href="mailto:kaden@ekoncrm.com?subject=Cancel%20my%20EKON%20CRM%20subscription&amp;body=Please%20cancel%20my%20EKON%20CRM%20subscription.%0A%0AName%3A%20%0AAccount%20email%3A%20" style="color:inherit;text-decoration:underline">kaden@ekoncrm.com</a>.</span></label></div>
+        <div style="margin-top:20px;"><label class="agree" id="agreeL"><input type="checkbox" id="agree" required><span>I agree to the <a href="terms.html" target="_blank">Terms of Use</a> and <a href="privacy.html" target="_blank">Privacy Policy</a>, and understand SMS and calling are billed separately as used. Your subscription <b>renews automatically</b> each billing period at the same price until you cancel. <b>All payments are non-refundable.</b> Cancel anytime by emailing <a href="mailto:kaden@ekoncrm.com?subject=Cancel%20my%20EKON%20CRM%20subscription&amp;body=Please%20cancel%20my%20EKON%20CRM%20subscription.%0A%0AName%3A%20%0AAccount%20email%3A%20" style="color:inherit;text-decoration:underline">kaden@ekoncrm.com</a>.</span></label></div>
       </section>
     </div>
     <div class="wz-nav">
@@ -647,7 +647,6 @@ document.querySelectorAll('[data-rate]').forEach(e=>{e.textContent=EKON_RATES[e.
 })();
 
 const PLANS = {"crm": {"name": "EKON CRM", "k": "All-in-One Wholesale CRM", "for": "Built for you, protected, and ready to run.", "monthly": 125, "yearly": 1250, "setupM": 0, "setupY": 0, "setupLabel": "Setup & build", "stripe": {"monthly": "https://buy.stripe.com/3cIaEY6qZdV9gvx2i42Nq02", "yearly": "https://buy.stripe.com/7sY4gAcPn2crbbde0M2Nq03"}}}, WEBHOOK = "";
-/* No LLC: a one-time $100 setup fee is paid later through support in the CRM, not at checkout. */
 const llcVal = () => { const r = document.querySelector('input[name="llc"]:checked'); return r ? r.value : ''; };
 let PK = 'crm', PRICE = PLANS.crm;
 const $ = s => document.querySelector(s);
@@ -674,7 +673,7 @@ function setCycle(c) {
   $('#osSetupL').textContent = P.setupLabel + (Y && !P.setupY && P.setupM ? ' (waived yearly)' : '');
   $('#osSetup').innerHTML = setup ? money(setup) + '.00' : 'Included';
   tween($('#osDue'), base + setup);
-  $('#osNote').textContent = (Y ? 'Then ' + money(P.yearly) + ' per year. Non-refundable. ' : 'Then ' + money(P.monthly) + ' per month. Non-refundable · cancel anytime by email. ') + 'SMS and calling billed as you use them.';
+  $('#osNote').textContent = (Y ? 'Then ' + money(P.yearly) + ' per year, renews automatically. Non-refundable. ' : 'Then ' + money(P.monthly) + ' per month, renews automatically. Non-refundable · cancel anytime by email. ') + 'SMS and calling billed as you use them.';
   ['#osDue', '#ppAmt'].forEach(s => { const e = $(s); e.classList.remove('flash'); void e.offsetWidth; e.classList.add('flash'); });
   try { if (/^https?:/.test(location.protocol)) { const u = new URL(location.href); u.searchParams.set('cycle', c); u.searchParams.set('plan', PK); history.replaceState(null, '', u); } } catch (err) {}
 }
@@ -687,8 +686,7 @@ function setPlan(k) {
 }
 document.querySelectorAll('#psw button').forEach(b => b.addEventListener('click', () => setPlan(b.dataset.p)));
 document.querySelectorAll('#cyc button').forEach(b => b.addEventListener('click', () => setCycle(b.dataset.c)));
-try { const pv = localStorage.getItem('ekon_llc'); if (pv) { const r = document.querySelector('input[name="llc"][value="' + pv + '"]'); if (r) r.checked = true; } } catch (e) {}
-document.querySelectorAll('input[name="llc"]').forEach(r => r.addEventListener('change', () => { $('#llcF').classList.remove('bad'); try { localStorage.setItem('ekon_llc', r.value); } catch (e) {} }));
+document.querySelectorAll('input[name="llc"]').forEach(r => r.addEventListener('change', () => { if (llcVal() && $('#a2pOk').checked) $('#llcF').classList.remove('bad'); try { localStorage.removeItem('ekon_llc'); } catch (e) {} }));
 setPlan(PK);
 // validation
 const okEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
@@ -699,10 +697,11 @@ Object.keys(fieldOk).forEach(id => { const i = document.getElementById(id), f = 
   i.addEventListener('blur', () => { if (i.value) f.classList.toggle('bad', !fieldOk[id](i.value)); });
   i.addEventListener('input', () => { if (f.classList.contains('bad') && fieldOk[id](i.value)) f.classList.remove('bad'); }); });
 $('#agree').addEventListener('change', () => $('#agreeL').classList.remove('bad'));
+$('#a2pOk').addEventListener('change', () => { if (llcVal() && $('#a2pOk').checked) $('#llcF').classList.remove('bad'); });
 $('#ph').addEventListener('input', e => { const d = e.target.value.replace(/\D/g, '').slice(0, 11).replace(/^1(?=\d{10})/, ''); e.target.value = d.length > 6 ? '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6, 10) : d.length > 3 ? '(' + d.slice(0, 3) + ') ' + d.slice(3) : d; });
 function formBad() { let first = null; const mark = (el, bad) => { el.classList.toggle('bad', bad); if (bad && !first) first = el; };
   mark($('#fn').closest('.fld'), !fieldOk.fn($('#fn').value)); mark($('#em').closest('.fld'), !fieldOk.em($('#em').value)); mark($('#ph').closest('.fld'), !fieldOk.ph($('#ph').value));
-  mark($('#llcF'), !llcVal()); mark($('#agreeL'), !$('#agree').checked); return first; }
+  mark($('#llcF'), !llcVal() || !$('#a2pOk').checked); mark($('#agreeL'), !$('#agree').checked); return first; }
 
 // ---- Calendly prefill ----
 // Calendly fills name + email automatically; a1..a9 fill your event's custom questions IN THIS ORDER.
@@ -722,7 +721,7 @@ $('#cof').addEventListener('submit', async e => {
   const fd = new FormData(e.target), data = {};
   fd.forEach((v, k) => { data[k] = data[k] ? data[k] + ', ' + v : v; });
   const id = 'EKON-' + Date.now().toString(36).toUpperCase() + (REF ? '-' + REF.replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40) : '');
-  Object.assign(data, { plan: PRICE.name, cycle, due_today: (cycle === 'yearly' ? PRICE.yearly + PRICE.setupY : PRICE.monthly + PRICE.setupM) , has_llc: llcVal(), checkout_id: id, affiliate: REF, rewardful_referral: (window.Rewardful && Rewardful.referral) || '', page: location.href, submitted_at: new Date().toISOString() });
+  Object.assign(data, { plan: PRICE.name, cycle, due_today: (cycle === 'yearly' ? PRICE.yearly + PRICE.setupY : PRICE.monthly + PRICE.setupM) , has_llc: llcVal(), a2p_timeline_ack: $('#a2pOk').checked ? 'yes' : '', checkout_id: id, affiliate: REF, rewardful_referral: (window.Rewardful && Rewardful.referral) || '', page: location.href, submitted_at: new Date().toISOString() });
   try { localStorage.setItem('ekon_checkout', JSON.stringify({ name: data.name, email: data.email, cycle, plan: PRICE.name, id })); } catch (err) {}
   saveLead(data);
   if (WEBHOOK) { try { await Promise.race([fetch(WEBHOOK, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(data) }), new Promise(r => setTimeout(r, 2500))]); } catch (err) {} }
