@@ -139,3 +139,9 @@ html .fq summary i{transition:transform .35s var(--ease-s),background .25s,borde
   html .sb-frame,html .sb-safe,html .px-main{animation:none;}
 }
 
+
+/* ---------- nav: Discord button ---------- */
+html .nav .btn-dc{display:inline-flex;align-items:center;gap:8px;background:rgba(88,101,242,.14);border-color:rgba(88,101,242,.45);color:#fff;}
+html .nav .btn-dc svg{color:#8b95ff;transition:color .2s,transform .2s;}
+html .nav .btn-dc:hover{background:#5865F2;border-color:#5865F2;box-shadow:0 8px 24px -10px rgba(88,101,242,.8);}
+html .nav .btn-dc:hover svg{color:#fff;transform:translateY(-1px);}
