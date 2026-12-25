@@ -54,7 +54,7 @@
 .hl_login .hl_login--body::after,#auth-body::after{content:"From the first lead to the signed contract.";grid-column:1;grid-row:3;margin-top:24px;font-size:18.5px;color:#A0AEC6;}
 .hl_login .hl_login--body .card{position:relative;border-radius:18px !important;}
 .hl_login .hl_login--body .card::before,#auth-setPassword-body .hl-card::before{content:"EKON CRM";display:block;height:44px;border-bottom:1px solid rgba(150,175,220,.13);font-size:12.5px;line-height:44px;font-weight:600;text-align:center;color:#A0AEC6;background:radial-gradient(circle,#33456B 4.5px,transparent 5px) 14px 0/16px 44px no-repeat,radial-gradient(circle,#33456B 4.5px,transparent 5px) 30px 0/16px 44px no-repeat,radial-gradient(circle,#33456B 4.5px,transparent 5px) 46px 0/16px 44px no-repeat;}
-@property --lg-a{syntax:"<angle>";inherits:false;initial-value:0deg;}
+@property --lg-a{syntax:"\3c angle\3e ";inherits:false;initial-value:0deg;}
 .hl_login .hl_login--body .card::after,#auth-setPassword-body .hl-card::after{content:"";position:absolute;inset:0;border-radius:18px;padding:1.5px;pointer-events:none;background:conic-gradient(from var(--lg-a),transparent 0 72%,rgba(76,141,255,0) 74%,#4C8DFF 86%,#38C6F4 92%,transparent 96%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:ekonRing 7s linear infinite;}
 @keyframes ekonRing{to{--lg-a:360deg}}
 .hl_login .hl_login--body .card .card-body{padding:32px 36px 28px !important;}
@@ -106,7 +106,9 @@
 #auth-setPassword-body .card-body>.text-center>.hl-text-input-label{font-size:25px !important;line-height:1.2;font-weight:700 !important;letter-spacing:-.03em;color:#fff !important;overflow-wrap:anywhere;}
 #auth-setPassword-body p{color:#CFE0FF !important;}
 #auth-setPassword-body p.text-center{margin:14px 0 0;}
-#auth-setPassword-body p .text-red-600{color:#FF9C9C !important;}
+#auth-setPassword-body .n-form-item-feedback{color:#FF9C9C !important;}
+#auth-setPassword-body .text-green-600,#auth-setPassword-body .text-green-600 *{color:#5FD68F !important;}
+#auth-setPassword-body .text-red-600,#auth-setPassword-body .text-red-600 *{color:#FF9C9C !important;}
 #auth-setPassword-body form{width:100% !important;margin-top:16px;}
 #auth-setPassword-body .n-form-item-label,#auth-setPassword-body .n-form-item-label__text{color:var(--lg-label) !important;font-weight:600 !important;}
 #auth-setPassword-body .n-input{--n-color:rgba(5,10,20,.6) !important;--n-color-focus:rgba(5,10,20,.6) !important;--n-color-disabled:rgba(150,175,220,.08) !important;--n-text-color:#fff !important;--n-text-color-disabled:#B4C1D6 !important;--n-placeholder-color:#7D8CA8 !important;--n-caret-color:#fff !important;--n-border:1px solid var(--lg-inline) !important;--n-border-disabled:1px solid var(--lg-inline) !important;--n-border-radius:12px !important;--n-height:46px !important;background:var(--n-color) !important;}
