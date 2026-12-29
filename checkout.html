@@ -38,17 +38,17 @@
 <meta name="twitter:image" content="https://ekoncrm.com/img/og-ekon.jpg">
 <link rel="canonical" href="https://ekoncrm.com/checkout.html">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#06080d">
+<meta name="theme-color" content="#eef0f6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#F3F6FB; --surface:#FFFFFF; --surface-2:#F0F3F8; --surface-3:#E9EEF5;
-  --ink:#060D19; --ink-2:#4D5565; --ink-3:#667085;
-  --line:#DCE4F0; --line-2:#C3CEDF;
-  --accent:#2563EB; --accent-2:#4C8DFF; --accent-d:#1A4CCF; --accent-ink:#163A8F; --accent-t:#E8F0FE; --glow:rgba(37,99,235,.22);
-  --night:#06080D; --night-2:#090F19; --night-3:#0D1626; --night-4:#14213A;
+  --bg:#EEF0F6; --surface:#FFFFFF; --surface-2:#F0F3F8; --surface-3:#E9EEF5;
+  --ink:#0F0D1F; --ink-2:#474D66; --ink-3:#646A82;
+  --line:#DCDFEA; --line-2:#C3CEDF;
+  --accent:#1760FF; --accent-2:#5C8DFF; --accent-d:#0A4EE0; --accent-ink:#163A8F; --accent-t:#E8F0FE; --glow:rgba(37,99,235,.22);
+  --night:#061029; --night-2:#0B1839; --night-3:#112148; --night-4:#14213A;
   --nline:rgba(208,226,253,.11); --nline-2:rgba(208,226,253,.18);
   --ntext:#EAF0F8; --ntext-2:#A3ADBE; --ntext-3:#7F8A9E;
   --ok:#10B981; --ok-2:#34D399; --warn:#F5A524;
@@ -737,5 +737,6 @@ $('#cof').addEventListener('submit', async e => {
 
 </script>
 <script src="site.js" defer></script>
+<script>/* email typed on the homepage */(function(){try{var m=(JSON.parse(localStorage.getItem('ekon_lead')||'null')||{}).email,i=document.querySelector('.wz input[type=email]');if(m&&i&&!i.value){i.value=m;i.dispatchEvent(new Event('input',{bubbles:true}));}}catch(e){}})();</script>
 </body>
 </html>

@@ -50,15 +50,10 @@
   });
 })();
 
-/* V2 menu on the inner pages: takes the colours of the section under it; Esc or a tapped link closes it. */
+/* V2 menu on the inner pages: Esc or a tapped link closes it. */
 (function(){
   var n=document.querySelector('.vnav');if(!n)return;
   var s=n.querySelector('.sheet'),b=n.querySelector('.burger');
-  function tone(){
-    var e=document.elementsFromPoint(innerWidth/2,46).filter(function(x){return !n.contains(x)&&x!==document.body&&x!==document.documentElement;})[0];
-    n.classList.toggle('light',!(e&&e.closest('.night,.vfoot')));
-  }
-  tone();addEventListener('scroll',tone,{passive:true});addEventListener('resize',tone,{passive:true});
   if(!s)return;
   new MutationObserver(function(){var o=s.classList.contains('open');n.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');}).observe(s,{attributes:true,attributeFilter:['class']});
   s.addEventListener('click',function(e){if(e.target.closest('a'))toggleSheet();});

@@ -38,17 +38,17 @@
 <meta name="twitter:image" content="https://ekoncrm.com/img/og-ekon.jpg">
 <link rel="canonical" href="https://ekoncrm.com/markets.html">
 
-<meta name="theme-color" content="#06080d">
+<meta name="theme-color" content="#eef0f6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#F3F6FB; --surface:#FFFFFF; --surface-2:#F0F3F8; --surface-3:#E9EEF5;
-  --ink:#060D19; --ink-2:#4D5565; --ink-3:#667085;
-  --line:#DCE4F0; --line-2:#C3CEDF;
-  --accent:#2563EB; --accent-2:#4C8DFF; --accent-d:#1A4CCF; --accent-ink:#163A8F; --accent-t:#E8F0FE; --glow:rgba(37,99,235,.22);
-  --night:#06080D; --night-2:#090F19; --night-3:#0D1626; --night-4:#14213A;
+  --bg:#EEF0F6; --surface:#FFFFFF; --surface-2:#F0F3F8; --surface-3:#E9EEF5;
+  --ink:#0F0D1F; --ink-2:#474D66; --ink-3:#646A82;
+  --line:#DCDFEA; --line-2:#C3CEDF;
+  --accent:#1760FF; --accent-2:#5C8DFF; --accent-d:#0A4EE0; --accent-ink:#163A8F; --accent-t:#E8F0FE; --glow:rgba(37,99,235,.22);
+  --night:#061029; --night-2:#0B1839; --night-3:#112148; --night-4:#14213A;
   --nline:rgba(208,226,253,.11); --nline-2:rgba(208,226,253,.18);
   --ntext:#EAF0F8; --ntext-2:#A3ADBE; --ntext-3:#7F8A9E;
   --ok:#10B981; --ok-2:#34D399; --warn:#F5A524;
@@ -365,27 +365,35 @@ body{animation:none!important;}
 <link rel="stylesheet" href="v2.css">
 </head>
 <body>
-<header class="vnav" id="nav">
-  <nav aria-label="Main">
-    <a class="brand" href="index.html" aria-label="EKON CRM home"><img class="mark " src="img/ekon-logo-192.png" width="96" height="96" alt=""/>EKON <span>CRM</span></a>
-    <div class="links"><a href="index.html#platform">How it works</a><a href="index.html#inside">Inside the CRM</a><a href="index.html#send-blast">Send Blast</a><a href="index.html#results">Results</a><a href="plans.html">Pricing</a></div>
-    <a href="https://app.ekoncrm.com/" target="_blank" rel="noopener" class="login">Log in</a>
-    <a href="https://calendly.com/ekonrei/ekoncrm" target="_blank" rel="noopener" class="btn btn-p">Book a demo</a>
-    <button type="button" class="burger" aria-expanded="false" aria-controls="sheet" aria-label="Open menu" onclick="toggleSheet()"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path class="b1" d="M4 8h16"/><path class="b2" d="M4 16h16"/></svg></button>
-  </nav>
-  <div class="sheet" id="sheet"><div><a href="index.html#platform">How it works</a>
+<header class="vnav" id="nav"><nav class="wrap" aria-label="Main"><a class="brand" href="index.html" aria-label="EKON CRM home"><img class="mark " src="img/ekon-logo-192.png" width="96" height="96" alt=""/>EKON <span>CRM</span></a><div class="links"><div class="drop"><button type="button" aria-haspopup="true">Product<svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"></path></svg></button><div class="dmenu"><div><a href="index.html#platform"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h4v14H4zM10 5h4v9h-4zM16 5h4v6h-4z"></path></svg><span><b>How it works</b>One deal, from first text to signed</span></a>
+      <a href="index.html#inside"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6.500-6 6.500-11A6.500 6.500 0 0 0 5.500 10c0 5 6.500 11 6.500 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"></path></svg><span><b>Inside the CRM</b>Board, seller map and offer calculator</span></a>
+      <a href="index.html#send-blast"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-9l-4 3.500V16H4z"></path></svg><span><b>Send Blast</b>Our texting app, included</span></a>
+      <a href="index.html#connect-ai"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.500V19H4zM10 19v-5h4v5"></path></svg><span><b>Connect your AI</b>Muse, Claude or Grok, inside EKON</span></a></div></div></div><a href="index.html#send-blast">Send Blast</a>
+      <a href="index.html#connect-ai">Connect AI</a>
+      <a href="index.html#results">Results</a>
+      <a href="plans.html">Pricing</a><div class="drop"><button type="button" aria-haspopup="true">Resources<svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"></path></svg></button><div class="dmenu"><div><a href="learn.html"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l12-7.500z"></path></svg><span><b>Video lessons</b>Short lessons for every part</span></a>
+      <a href="scripts.html"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v10l-5 6H5zM14 20v-6h5M9 9h6"></path></svg><span><b>Free text scripts</b>25 texts, follow ups and replies</span></a>
+      <a href="compare.html"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"></path></svg><span><b>Compare EKON</b>EKON next to your current tools</span></a>
+      <a aria-current="page" href="markets.html"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6.500-6 6.500-11A6.500 6.500 0 0 0 5.500 10c0 5 6.500 11 6.500 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"></path></svg><span><b>Markets</b>City pages and area codes</span></a>
+      <a href="affiliate.html"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12V4h8l8 8-8 8zM8 8h.01"></path></svg><span><b>Affiliates</b>Earn 20% of the first payment</span></a>
+      <a href="https://discord.gg/GQHkDfzHP2" target="_blank" rel="noopener"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l2.500-8h11L20 13v6H4zM4 13h5l1 2.500h4L15 13h5"></path></svg><span><b>Discord</b>Our community</span></a></div></div></div></div>
+    <div class="nr"><a href="https://calendly.com/ekonrei/ekoncrm" target="_blank" rel="noopener" class="hid">Demo</a>
+      <a href="https://app.ekoncrm.com/" target="_blank" rel="noopener" class="hid">Log in</a>
+      <a class="btn blue" href="checkout.html">Start EKON CRM</a><button type="button" class="burger" aria-expanded="false" aria-controls="sheet" aria-label="Open menu" onclick="toggleSheet()"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path class="b1" d="M4 8h16"/><path class="b2" d="M4 16h16"/></svg></button></div></nav><div class="sheet" id="sheet"><div><a href="index.html#platform">How it works</a>
       <a href="index.html#inside">Inside the CRM</a>
       <a href="index.html#send-blast">Send Blast</a>
+      <a href="index.html#connect-ai">Connect your AI</a>
       <a href="index.html#results">Results</a>
-      <a href="plans.html">Pricing</a></div><div class="more"><a href="index.html#connect-ai">Connect AI</a>
-      <a href="affiliate.html">Affiliates</a>
-      <a href="compare.html">Compare</a>
-      <a href="learn.html">Video lessons</a>
+      <a href="plans.html">Pricing</a></div>
+    <div class="more"><a href="learn.html">Video lessons</a>
       <a href="scripts.html">Free text scripts</a>
+      <a href="compare.html">Compare EKON</a>
+      <a href="markets.html">Markets</a>
+      <a href="affiliate.html">Affiliates</a>
       <a href="https://discord.gg/GQHkDfzHP2" target="_blank" rel="noopener">Discord</a>
+      <a href="https://calendly.com/ekonrei/ekoncrm" target="_blank" rel="noopener">Book a demo</a>
       <a href="https://app.ekoncrm.com/" target="_blank" rel="noopener">Log in</a>
-      <a href="https://ekon-discord-sync-production.up.railway.app/" target="_blank" rel="noopener">Claim client Discord role</a></div></div>
-</header>
+      <a href="https://ekon-discord-sync-production.up.railway.app/" target="_blank" rel="noopener">Claim client Discord role</a></div></div></header>
 
 <header class="night grid phero">
   <div class="glow a"></div>
@@ -398,8 +406,8 @@ body{animation:none!important;}
     
   </div>
 </header><section class="sec"><div class="wrap"><div class="feat"><a class="fc rv" href="wholesale-crm-houston.html" style="text-decoration:none"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></i><h3>Houston, TX</h3><p>Area codes 713, 281, 832, 346 · Central Time</p></a><a class="fc rv" href="wholesale-crm-dallas.html" style="text-decoration:none"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></i><h3>Dallas, TX</h3><p>Area codes 214, 469, 972, 945 · Central Time</p></a><a class="fc rv" href="wholesale-crm-atlanta.html" style="text-decoration:none"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></i><h3>Atlanta, GA</h3><p>Area codes 404, 470, 678, 770 · Eastern Time</p></a><a class="fc rv" href="wholesale-crm-phoenix.html" style="text-decoration:none"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></i><h3>Phoenix, AZ</h3><p>Area codes 602, 480, 623 · Arizona Time</p></a><a class="fc rv" href="wholesale-crm-memphis.html" style="text-decoration:none"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></i><h3>Memphis, TN</h3><p>Area codes 901 · Central Time</p></a><a class="fc rv" href="wholesale-crm-detroit.html" style="text-decoration:none"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></i><h3>Detroit, MI</h3><p>Area codes 313, 248, 734 · Eastern Time</p></a><a class="fc rv" href="wholesale-crm-jacksonville.html" style="text-decoration:none"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></i><h3>Jacksonville, FL</h3><p>Area codes 904 · Eastern Time</p></a><a class="fc rv" href="wholesale-crm-indianapolis.html" style="text-decoration:none"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></i><h3>Indianapolis, IN</h3><p>Area codes 317, 463 · Eastern Time</p></a><a class="fc rv" href="wholesale-crm-charlotte.html" style="text-decoration:none"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></i><h3>Charlotte, NC</h3><p>Area codes 704, 980 · Eastern Time</p></a><a class="fc rv" href="wholesale-crm-kansas-city.html" style="text-decoration:none"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></i><h3>Kansas City, MO</h3><p>Area codes 816, 975 · Central Time</p></a></div><p class="fine2">Don't see your city? EKON works in every US market. <a href="https://calendly.com/ekonrei/ekoncrm" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600">Book a demo</a> and we'll set it up for yours.</p></div></section>
-<footer class="vfoot"><div class="wrap foot-g"><div><a class="brand" href="index.html" aria-label="EKON CRM home"><img class="mark " src="img/ekon-logo-192.png" width="96" height="96" alt=""/>EKON <span>CRM</span></a><p>The operating system for wholesale real estate, built for you.</p><p>Built on GoHighLevel</p></div>
-    <div><h4>Product</h4><a href="index.html#platform">Platform</a>
+<footer class="vfoot"><div class="wrap"><div class="about"><span class="lbl">About EKON</span><p>EKON CRM is an all-in-one CRM for real estate wholesalers. It brings every lead source, texting with Send Blast, calling, pipelines for homes and land, offers, contracts, dispositions and dashboards into one login, and we set it up for you. It&#x27;s built on GoHighLevel and supported by EKON.</p></div>
+    <div class="foot"><div><h4>Product</h4><a href="index.html#platform">Platform</a>
       <a href="index.html#send-blast">Send Blast</a>
       <a href="index.html#connect-ai">Connect AI</a>
       <a href="plans.html">Pricing</a>
@@ -415,7 +423,8 @@ body{animation:none!important;}
       <a href="scripts.html">Free text scripts</a>
       <a href="markets.html">Markets</a></div>
     <div><h4>Legal</h4><a href="privacy.html">Privacy</a>
-      <a href="terms.html">Terms</a></div></div><p class="wrap legal"><span>© 2026 EKON Software LLC. All rights reserved.</span><span>Figures in product previews are samples.</span></p><div class="word" aria-hidden="true">EKON</div></footer>
+      <a href="terms.html">Terms</a></div></div>
+    <div class="legal"><div><a class="brand" href="index.html" aria-label="EKON CRM home"><img class="mark " src="img/ekon-logo-192.png" width="96" height="96" alt=""/>EKON <span>CRM</span></a><p>© 2026 EKON Software LLC. All rights reserved.</p></div><p>Figures in product previews are samples.</p></div></div></footer>
 <div class="mcta"><a class="m1" href="plans.html">Pricing</a><a class="m2" href="https://calendly.com/ekonrei/ekoncrm" target="_blank" rel="noopener">Book a demo</a></div>
 <script>
 const nav=document.getElementById('nav');
@@ -506,6 +515,6 @@ document.querySelectorAll('[data-rate]').forEach(e=>{e.textContent=EKON_RATES[e.
 
 </script>
 <script src="site.js" defer></script>
-<script src="light.js" defer></script>
+<script src="ribbon.js" defer></script>
 </body>
 </html>
