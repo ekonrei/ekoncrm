@@ -42,6 +42,8 @@ html .vnav .sheet.open{display:grid;animation:vsheet .3s cubic-bezier(.2,.8,.2,1
 .vnav .sheet .more a{font-size:16px;font-weight:400;letter-spacing:0;color:#3c425a;}
 @media(max-width:1180px){.vnav .links{gap:16px;}.vnav nav{gap:18px;}.vnav .nr{gap:16px;}.vnav .links>a:nth-of-type(-n+2){display:none;}}
 @media(max-width:960px){.vnav .links,.vnav .hid{display:none;}.vnav .burger{display:grid;}.vnav .nr{gap:8px;}}
+@media(max-width:380px){html .vnav nav{gap:10px;}html .vnav .brand{font-size:18px;gap:7px;}html .vnav .brand .mark{width:26px;height:26px;}html .vnav .nr{gap:4px;}html .vnav .nr .btn{padding:0 11px;font-size:14px;}html .vnav .burger{width:38px;}}
+@media(max-width:330px){html .vnav .brand span{display:none;}}
 @media(min-width:961px){html .vnav .sheet.open{display:none;}}
 /* the menu already keeps the main button in view on phones */
 html .mcta{display:none!important;}
