@@ -158,3 +158,6 @@ html header.night .mk-stats b{color:#0f0d1f;}
 html .plan{background:#061029;border-color:#1b2947;box-shadow:none;animation:none;}
 html .plan::before,html .plan::after,html .wz::before,html .spot::after,html .final::before,html .co-sum::before{display:none;}
 html main.dwrap::before,html main.dwrap::after{background:none;}
+html :is(.fin,.band) .kicker{background:#ffffff26;color:#fff;}
+html .pz-band{background:#061029;box-shadow:none;}
+html .pz-band::before,html .pz-band::after{display:none;}
