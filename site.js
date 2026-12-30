@@ -9,7 +9,7 @@
   });
 })();
 
-/* LLC check before booking a demo. Texting registration (A2P) needs a business; no LLC = $100 setup fee.
+/* LLC check before booking a demo. Texting registration (A2P) needs an LLC and an EIN that are at least 2 weeks old.
    Shows once per visitor; the answer is remembered and also used on checkout. */
 (function(){
   var KEY='ekon_llc';
@@ -27,10 +27,10 @@
   function ask(href,target){
     if(!document.getElementById('llcCss')){var s=document.createElement('style');s.id='llcCss';s.textContent=css;document.head.appendChild(s);}
     var bg=document.createElement('div');bg.className='llc-bg';bg.setAttribute('role','dialog');bg.setAttribute('aria-modal','true');
-    bg.innerHTML='<div class="llc-m"><div class="llc-k">Before you book</div><h3>Do you have an LLC?</h3>'
-      +'<p>Texting from EKON CRM needs a registered business for carrier (A2P) registration. Pick one to continue.</p>'
-      +'<label class="llc-o"><input type="radio" name="llcq" value="yes"><div><b>Yes, I have an LLC</b><span>No setup fee.</span></div></label>'
-      +'<label class="llc-o"><input type="radio" name="llcq" value="no"><div><b>No, I don’t have an LLC</b><span>There’s a one-time <strong style="color:#fff">$100 setup fee</strong>, paid when you reach out to support inside your CRM after you sign up. Our team handles your texting registration.</span></div></label>'
+    bg.innerHTML='<div class="llc-m"><div class="llc-k">Before you book</div><h3>Do you have an LLC and an EIN?</h3>'
+      +'<p>Carriers only approve business texting (A2P) for registered businesses, so you need an LLC and an EIN that are at least 2 weeks old. Pick one to continue.</p>'
+      +'<label class="llc-o"><input type="radio" name="llcq" value="yes"><div><b>Yes, both are at least 2 weeks old</b><span>You’re set. There’s no setup fee.</span></div></label>'
+      +'<label class="llc-o"><input type="radio" name="llcq" value="no"><div><b>Not yet</b><span>You’ll need an LLC and an EIN that are at least 2 weeks old before you sign up. Book your demo and we’ll point you in the right direction.</span></div></label>'
       +'<div class="llc-a"><button type="button" class="x">Cancel</button><button type="button" class="go" disabled>Continue to booking</button></div></div>';
     document.body.appendChild(bg);requestAnimationFrame(function(){bg.classList.add('on');});
     var go=bg.querySelector('.go'),val='';
@@ -48,6 +48,34 @@
     if(!a||get())return;
     e.preventDefault();ask(a.href,a.target);
   });
+})();
+
+/* Affiliate code and demo-link details, on every page.
+   A visitor who arrives with ?ref= (or am_id, aff, via) is remembered on this device. The code then rides along to checkout
+   links and, as a campaign tag, to demo links. Demo links also carry what the visitor already typed at checkout, so the
+   booking form starts filled in. It happens at the moment of the click, so pages that redraw their links keep working. */
+(function(){
+  var ref='';
+  try{var q=new URLSearchParams(location.search);var r=q.get('ref')||q.get('am_id')||q.get('aff')||q.get('via');if(r)localStorage.setItem('ekon_ref',r);ref=r||localStorage.getItem('ekon_ref')||'';}catch(e){}
+  var K=['phone','company','markets','biz','deals','team','crm','entity','help','referred_by'];
+  function tag(e){
+    var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a)return;
+    try{
+      var h=a.getAttribute('href')||'';
+      if(/^checkout\.html/.test(h)){
+        if(!ref)return;
+        var u=new URL(h,location.href);u.searchParams.set('ref',ref);a.setAttribute('href',u.pathname.split('/').pop()+u.search);
+      }else if(/calendly\.com/.test(h)&&a.id!=='calBtn'){
+        var c=new URL(a.href),d=null;
+        if(ref){c.searchParams.set('utm_source','affiliate');c.searchParams.set('utm_campaign',ref);}
+        try{d=JSON.parse(localStorage.getItem('ekon_lead')||'null');}catch(x){}
+        if(d){if(d.name)c.searchParams.set('name',d.name);if(d.email)c.searchParams.set('email',d.email);K.forEach(function(k,i){if(d[k])c.searchParams.set('a'+(i+1),d[k]);});}
+        a.setAttribute('href',c.toString());
+      }
+    }catch(x){}
+  }
+  document.addEventListener('pointerdown',tag,true);
+  document.addEventListener('click',tag,true);
 })();
 
 /* V2 menu on the inner pages: Esc or a tapped link closes it. */
