@@ -9,7 +9,7 @@
   });
 })();
 
-/* LLC check before booking a demo. Texting registration (A2P) needs a business; no LLC = $100 setup fee.
+/* LLC check before booking a demo. Texting registration (A2P) needs an LLC and an EIN that are at least 2 weeks old.
    Shows once per visitor; the answer is remembered and also used on checkout. */
 (function(){
   var KEY='ekon_llc';
@@ -17,8 +17,8 @@
   function set(v){try{localStorage.setItem(KEY,v);}catch(e){}}
   var css='.llc-bg{position:fixed;inset:0;z-index:2000;background:rgba(5,10,20,.62);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:18px;opacity:0;transition:opacity .2s}'
   +'.llc-bg.on{opacity:1}.llc-m{width:100%;max-width:460px;background:#0F1B31;border:1px solid rgba(150,175,220,.22);border-radius:20px;padding:28px 24px 22px;color:#E9EFF8;font-family:Geist,Inter,system-ui,sans-serif;box-shadow:0 40px 100px -30px rgba(0,0,0,.7);transform:translateY(10px) scale(.98);transition:transform .25s cubic-bezier(.22,1,.36,1)}'
-  +'.llc-bg.on .llc-m{transform:none}.llc-k{font-family:"Geist Mono",monospace;font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#4C8DFF}'
-  +'.llc-m h3{font-size:22px;font-weight:700;letter-spacing:-.02em;margin:8px 0 6px;color:#fff}.llc-m p{font-size:14px;color:#A0AEC6;line-height:1.55;margin:0 0 16px}'
+  +'.llc-bg.on .llc-m{transform:none}.llc-k{font-size:14px;font-weight:500;color:#9abff7}'
+  +'.llc-m h3{font-size:26px;font-weight:500;letter-spacing:-.035em;margin:8px 0 6px;color:#fff}.llc-m p{font-size:14px;color:#A0AEC6;line-height:1.55;margin:0 0 16px}'
   +'.llc-o{display:flex;gap:12px;align-items:flex-start;border:1px solid rgba(150,175,220,.22);border-radius:14px;padding:14px;margin-bottom:10px;cursor:pointer;transition:border-color .2s,background .2s}'
   +'.llc-o:hover{border-color:rgba(150,175,220,.45)}.llc-o.sel{border-color:#4C8DFF;background:rgba(37,99,235,.14)}.llc-o input{margin-top:3px;accent-color:#4C8DFF;width:16px;height:16px;flex-shrink:0}'
   +'.llc-o b{display:block;font-size:15px;color:#fff}.llc-o span{display:block;font-size:13px;color:#A0AEC6;margin-top:2px;line-height:1.45}'
@@ -27,10 +27,10 @@
   function ask(href,target){
     if(!document.getElementById('llcCss')){var s=document.createElement('style');s.id='llcCss';s.textContent=css;document.head.appendChild(s);}
     var bg=document.createElement('div');bg.className='llc-bg';bg.setAttribute('role','dialog');bg.setAttribute('aria-modal','true');
-    bg.innerHTML='<div class="llc-m"><div class="llc-k">Before you book</div><h3>Do you have an LLC?</h3>'
-      +'<p>Texting from EKON CRM needs a registered business for carrier (A2P) registration. Pick one to continue.</p>'
-      +'<label class="llc-o"><input type="radio" name="llcq" value="yes"><div><b>Yes, I have an LLC</b><span>No setup fee.</span></div></label>'
-      +'<label class="llc-o"><input type="radio" name="llcq" value="no"><div><b>No, I don’t have an LLC</b><span>There’s a one-time <strong style="color:#fff">$100 setup fee</strong>, paid when you reach out to support inside your CRM after you sign up. Our team handles your texting registration.</span></div></label>'
+    bg.innerHTML='<div class="llc-m"><div class="llc-k">Before you book</div><h3>Do you have an LLC and an EIN?</h3>'
+      +'<p>Carriers only approve business texting (A2P) for registered businesses, so you need an LLC and an EIN that are at least 2 weeks old. Pick one to continue.</p>'
+      +'<label class="llc-o"><input type="radio" name="llcq" value="yes"><div><b>Yes, both are at least 2 weeks old</b><span>You’re set. There’s no setup fee.</span></div></label>'
+      +'<label class="llc-o"><input type="radio" name="llcq" value="no"><div><b>Not yet</b><span>You’ll need an LLC and an EIN that are at least 2 weeks old before you sign up. Book your demo and we’ll point you in the right direction.</span></div></label>'
       +'<div class="llc-a"><button type="button" class="x">Cancel</button><button type="button" class="go" disabled>Continue to booking</button></div></div>';
     document.body.appendChild(bg);requestAnimationFrame(function(){bg.classList.add('on');});
     var go=bg.querySelector('.go'),val='';
@@ -48,4 +48,42 @@
     if(!a||get())return;
     e.preventDefault();ask(a.href,a.target);
   });
+})();
+
+/* Affiliate code and demo-link details, on every page.
+   A visitor who arrives with ?ref= (or am_id, aff, via) is remembered on this device. The code then rides along to checkout
+   links and, as a campaign tag, to demo links. Demo links also carry what the visitor already typed at checkout, so the
+   booking form starts filled in. It happens at the moment of the click, so pages that redraw their links keep working. */
+(function(){
+  var ref='';
+  try{var q=new URLSearchParams(location.search);var r=q.get('ref')||q.get('am_id')||q.get('aff')||q.get('via');if(r)localStorage.setItem('ekon_ref',r);ref=r||localStorage.getItem('ekon_ref')||'';}catch(e){}
+  var K=['phone','company','markets','biz','deals','team','crm','entity','help','referred_by'];
+  function tag(e){
+    var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a)return;
+    try{
+      var h=a.getAttribute('href')||'';
+      if(/^checkout\.html/.test(h)){
+        if(!ref)return;
+        var u=new URL(h,location.href);u.searchParams.set('ref',ref);a.setAttribute('href',u.pathname.split('/').pop()+u.search);
+      }else if(/calendly\.com/.test(h)&&a.id!=='calBtn'){
+        var c=new URL(a.href),d=null;
+        if(ref){c.searchParams.set('utm_source','affiliate');c.searchParams.set('utm_campaign',ref);}
+        try{d=JSON.parse(localStorage.getItem('ekon_lead')||'null');}catch(x){}
+        if(d){if(d.name)c.searchParams.set('name',d.name);if(d.email)c.searchParams.set('email',d.email);K.forEach(function(k,i){if(d[k])c.searchParams.set('a'+(i+1),d[k]);});}
+        a.setAttribute('href',c.toString());
+      }
+    }catch(x){}
+  }
+  document.addEventListener('pointerdown',tag,true);
+  document.addEventListener('click',tag,true);
+})();
+
+/* V2 menu on the inner pages: Esc or a tapped link closes it. */
+(function(){
+  var n=document.querySelector('.vnav');if(!n)return;
+  var s=n.querySelector('.sheet'),b=n.querySelector('.burger');
+  if(!s)return;
+  new MutationObserver(function(){var o=s.classList.contains('open');n.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');}).observe(s,{attributes:true,attributeFilter:['class']});
+  s.addEventListener('click',function(e){if(e.target.closest('a'))toggleSheet();});
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&s.classList.contains('open')){toggleSheet();b.focus();}});
 })();
