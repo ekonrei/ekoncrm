@@ -25,5 +25,15 @@
       "destination": "/",
       "permanent": false
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/dealmakers",
+      "destination": "/dealmakers.html"
+    },
+    {
+      "source": "/api/waitlist",
+      "destination": "https://ekon-onboarding-production.up.railway.app/api/waitlist"
+    }
   ]
 }
