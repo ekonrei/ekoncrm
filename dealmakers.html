@@ -385,7 +385,7 @@ html .dm .dm-btn.ghost:hover{background:rgba(255,255,255,.09);}
 html .dm .dm-btn.sm{height:46px;font-size:15px;padding:0 20px;border-radius:13px;}
 html .dm .dm-btn[disabled]{opacity:.7;cursor:progress;}
 /* the stage */
-.dm-stage{position:relative;max-width:900px;margin:56px auto 0;border-radius:28px;padding:2px;isolation:isolate;}
+.dm-stage{position:relative;border-radius:28px;padding:2px;isolation:isolate;}
 .dm-ring{position:absolute;inset:0;border-radius:28px;background:conic-gradient(from var(--dm-a),rgba(92,141,255,.12),#5c8dff 12%,#fff 18%,#1760ff 26%,rgba(92,141,255,.12) 40%,rgba(92,141,255,.12) 60%,#1760ff 74%,#9cc0ff 82%,rgba(92,141,255,.12));animation:dmspin 7s linear infinite;z-index:-1;}
 .dm-stage:before{content:"";position:absolute;inset:-40px;border-radius:60px;background:radial-gradient(closest-side,rgba(23,96,255,.5),transparent);z-index:-2;animation:dmbreath 5s ease-in-out infinite alternate;}
 @keyframes dmspin{to{--dm-a:360deg}}
@@ -534,7 +534,8 @@ html .dm .dm-card>.dm-btn{width:100%;margin-top:4px;}
   .dm-w{padding:0 20px;}
   .dm-hero{padding:112px 0 64px;}
   .dm-lede{font-size:17px;}
-  .dm-stage{margin-top:44px;border-radius:20px;}
+  .dm-3d{margin-top:44px;}
+  .dm-stage{border-radius:20px;}
   .dm-ring,.dm-screen{border-radius:19px;}
   .dm-sec{padding:84px 0;}
   .dm-join{padding:90px 0;}
@@ -552,6 +553,24 @@ html .dm .dm-card>.dm-btn{width:100%;margin-top:4px;}
   .dm-qs summary{font-size:18px;padding:20px 54px 20px 20px;}
   .dm-qs details p{padding:0 20px 20px;font-size:16px;}
 }
+/* 3D: the video stage leans back and stands up as you scroll, follows the pointer, and the AI logos hang around it at different depths */
+.dm-3d{position:relative;max-width:900px;margin:56px auto 0;perspective:1400px;}
+.dm-3d .dm-stage{transform-origin:50% 100%;will-change:transform;}
+.dm-3d .dm-stage.dm-on{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--sc,1));transition:opacity .8s var(--ez) .55s,transform .25s linear;}
+.dm-fl{position:absolute;z-index:2;width:84px;height:84px;border-radius:24px;display:none;place-items:center;background:linear-gradient(160deg,#fff,#dfe8ff);box-shadow:0 0 0 1px rgba(255,255,255,.7) inset,0 0 60px rgba(92,141,255,.7),0 30px 60px -16px rgba(0,0,0,.8);animation:dmfl 7s ease-in-out infinite alternate;translate:0 calc(var(--p,0)*var(--sp,-60px));}
+.dm-fl img{width:48px;height:48px;display:block;}
+.dm-fl.f1{left:-150px;top:6%;--a:14deg;--sp:-90px;}
+.dm-fl.f2{right:-150px;top:12%;--a:-16deg;--sp:-50px;animation-delay:-2s;width:96px;height:96px;}
+.dm-fl.f3{left:-120px;bottom:10%;--a:18deg;--sp:-40px;animation-delay:-4s;width:72px;height:72px;}
+.dm-fl.f4{right:-118px;bottom:16%;--a:-12deg;--sp:-110px;animation-delay:-5.500s;width:76px;height:76px;}
+@keyframes dmfl{from{transform:translateY(-12px) rotateY(var(--a)) rotateX(8deg) rotateZ(-3deg)}to{transform:translateY(14px) rotateY(calc(var(--a)*-.6)) rotateX(-8deg) rotateZ(3deg)}}
+.dm-away .dm-fl{animation-play-state:paused;}
+@media (min-width:1240px){.dm-fl{display:grid;}}
+.dm-ais{display:flex;gap:8px;height:52px;align-items:center;}
+.dm-ais i{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:#fff;box-shadow:0 10px 26px -8px rgba(23,96,255,.9);}
+.dm-ais img{display:block;width:26px;height:26px;}
+.dm-cards .dm-c.dm-on{transform:perspective(900px) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg)) translateZ(var(--tz,0px));}
+.dm-cards .dm-c.dm-tilt{transition:transform .12s linear;}
 </style>
 </head>
 <body>
@@ -591,12 +610,18 @@ html .dm .dm-card>.dm-btn{width:100%;margin-top:4px;}
         <a class="dm-btn" href="#join" data-join><span>Join the waitlist</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <p><b>Free for the first 25 members.</b> $25 a month after that.</p>
       </div>
+      <div class="dm-3d" id="dm3d">
+        <i class="dm-fl f1" aria-hidden="true"><img src="img/ai-openai.svg" alt="" width="44" height="44"></i>
+        <i class="dm-fl f2" aria-hidden="true"><img src="img/ai-claude.svg" alt="" width="44" height="44"></i>
+        <i class="dm-fl f3" aria-hidden="true"><img src="img/ai-grok.svg" alt="" width="44" height="44"></i>
+        <i class="dm-fl f4" aria-hidden="true"><img src="img/ai-muse.svg" alt="" width="44" height="44"></i>
       <div class="dm-stage" data-r style="--d:.55s" id="dmStage">
         <div class="dm-ring" aria-hidden="true"></div>
         <div class="dm-screen">
-          <video id="dmVid" muted loop playsinline preload="metadata" poster="img/dealmakers-poster.webp" aria-label="Dealmakers in 33 seconds"></video>
+          <video id="dmVid" muted loop playsinline preload="metadata" poster="img/dealmakers-poster.webp?v=2" aria-label="Dealmakers in 33 seconds"></video>
           <button type="button" class="dm-sound" id="dmSound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM16 9a4 4 0 0 1 0 6M18.500 6.500a7.500 7.500 0 0 1 0 11"/></svg><span>Tap for sound</span></button>
         </div>
+      </div>
       </div>
     </div>
   </section>
@@ -611,7 +636,7 @@ html .dm .dm-card>.dm-btn{width:100%;margin-top:4px;}
       <p class="dm-k" data-r>What's inside</p>
       <h2 class="dm-h2" data-r>Wholesaling, with AI doing the heavy lifting.</h2>
       <div class="dm-cards four">
-        <article class="dm-c hot" data-r><i class="dm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.200 5.800L20 11l-5.800 2.200L12 19l-2.200-5.800L4 11l5.800-2.200zM19 3v4M17 5h4"/></svg></i><h3>AI for wholesaling</h3><p>How to put AI to work in your business, step by step.</p></article>
+        <article class="dm-c hot" data-r><div class="dm-ais" role="img" aria-label="ChatGPT, Claude, Grok and Muse"><i><img src="img/ai-openai.svg" alt="" width="26" height="26"></i><i><img src="img/ai-claude.svg" alt="" width="26" height="26"></i><i><img src="img/ai-grok.svg" alt="" width="26" height="26"></i><i><img src="img/ai-muse.svg" alt="" width="26" height="26"></i></div><h3>AI for wholesaling</h3><p>How to put AI to work in your business, step by step.</p></article>
         <article class="dm-c" data-r style="--d:.08s"><i class="dm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h11v12H4zM15 10l5-3v10l-5-3"/></svg></i><h3>Live calls</h3><p>Get on a call, ask your questions and work through real deals.</p></article>
         <article class="dm-c" data-r style="--d:.16s"><i class="dm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 10l7-7 7 7"/></svg></i><h3>Launch plans</h3><p>A plan to follow from zero to your first deal.</p></article>
         <article class="dm-c" data-r style="--d:.24s"><i class="dm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M21 19H3"/></svg></i><h3>Scaling</h3><p>How to grow once the deals keep coming.</p></article>
@@ -857,7 +882,7 @@ if(!RM&&matchMedia('(pointer:fine)').matches){
   (function(){
     var st=$('dmStage'),v=$('dmVid'),btn=$('dmSound'),label=btn.querySelector('span');
     var small=matchMedia('(max-width:760px)').matches||(navigator.connection&&navigator.connection.saveData)||(navigator.deviceMemory&&navigator.deviceMemory<=4);
-    var loaded=false;function load(){if(loaded)return;loaded=true;v.src=small?'img/dealmakers-720.mp4':'img/dealmakers.mp4';}
+    var loaded=false;function load(){if(loaded)return;loaded=true;v.src=small?'img/dealmakers-720.mp4?v=2':'img/dealmakers.mp4?v=2';}
     function play(){var p=v.play();if(p&&p.catch)p.catch(function(){});}
     if('IntersectionObserver' in window)new IntersectionObserver(function(es){if(es[0].isIntersecting){load();play();}else if(loaded)v.pause();},{threshold:.2}).observe(st);
     else{load();play();}
@@ -865,6 +890,21 @@ if(!RM&&matchMedia('(pointer:fine)').matches){
       if(v.muted){v.muted=false;v.loop=false;v.currentTime=0;play();label.textContent='Mute';btn.classList.add('dm-live');}
       else{v.muted=true;label.textContent='Tap for sound';btn.classList.remove('dm-live');}});
     v.addEventListener('ended',function(){v.muted=true;v.loop=true;label.textContent='Watch again with sound';btn.classList.remove('dm-live');play();});
+  })();
+  // 3D: the video stage leans back and stands up as it scrolls in, and follows the pointer; cards tilt under the pointer
+  (function(){
+    var box=$('dm3d'),st=$('dmStage');if(!box||!st)return;var mx=0,my=0,tick=false;
+    function draw(){tick=false;var r=box.getBoundingClientRect(),vh=innerHeight,k=Math.max(0,Math.min(1,(r.top-vh*.18)/(vh*.62)));
+      st.style.setProperty('--rx',(k*20-my*4).toFixed(2)+'deg');st.style.setProperty('--ry',(mx*5).toFixed(2)+'deg');st.style.setProperty('--sc',(1-k*.07).toFixed(3));
+      box.style.setProperty('--p',((vh/2-(r.top+r.height/2))/vh).toFixed(3));}
+    function ask(){if(!tick){tick=true;requestAnimationFrame(draw);}}
+    addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);draw();
+    if(fine){box.addEventListener('pointermove',function(e){var r=box.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5;ask();});
+      box.addEventListener('pointerleave',function(){mx=my=0;ask();});
+      [].forEach.call(root.querySelectorAll('.dm-cards .dm-c'),function(c){
+        c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.classList.add('dm-tilt');
+          c.style.setProperty('--ty',(x*12).toFixed(2)+'deg');c.style.setProperty('--tx',(-y*12).toFixed(2)+'deg');c.style.setProperty('--tz','18px');});
+        c.addEventListener('pointerleave',function(){c.classList.remove('dm-tilt');c.style.setProperty('--tx','0deg');c.style.setProperty('--ty','0deg');c.style.setProperty('--tz','0px');});});}
   })();
   // slow drifting points behind the hero
   (function(){
