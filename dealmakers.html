@@ -24,10 +24,10 @@
 <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
 
 <title>Dealmakers: the wholesale community by EKON | Join the waitlist</title>
-<meta name="description" content="Dealmakers is EKON's community for real estate wholesalers, opening soon on Skool. Join the waitlist and get your invite when the doors open.">
+<meta name="description" content="Dealmakers is the community that shows real estate wholesalers how to put AI to work: live calls, launch plans and how to scale. Opening soon on Skool, free for the first 25 members. Join the waitlist.">
 <link rel="canonical" href="https://ekoncrm.com/dealmakers">
 <meta property="og:title" content="Dealmakers: the wholesale community by EKON">
-<meta property="og:description" content="Opening soon on Skool. Join the waitlist and get your invite when the doors open.">
+<meta property="og:description" content="AI for wholesaling, live calls, launch plans and scaling. Free for the first 25 members. Join the waitlist.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ekoncrm.com/dealmakers">
 <meta name="theme-color" content="#040a1c">
@@ -369,7 +369,8 @@ html .dm .dm-h1{font-family:var(--display);font-weight:600;font-size:clamp(44px,
 @keyframes dmshine{from{background-position:120% 0}to{background-position:-130% 0}}
 .dm-lede{font-size:19px;line-height:1.6;color:var(--t2);max-width:600px;margin:22px auto 0;}
 .dm-cta{margin-top:30px;display:flex;flex-direction:column;align-items:center;gap:12px;}
-.dm-cta p{margin:0;font-size:14px;color:var(--t3);}
+.dm-cta p{margin:0;font-size:15px;color:var(--t2);}
+.dm-cta p b{color:#fff;font-weight:600;}
 html .dm .dm-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:58px;padding:0 30px;border-radius:16px;border:0;background:var(--b);color:#fff;font:600 17px/1 var(--body);cursor:pointer;text-decoration:none;overflow:hidden;white-space:nowrap;box-shadow:0 0 0 1px rgba(255,255,255,.14) inset,0 18px 50px -12px rgba(23,96,255,.9);transition:transform .2s var(--ez),background .2s,box-shadow .3s;}
 html .dm .dm-btn:hover{background:#2a6dff;transform:translateY(-2px);box-shadow:0 0 0 1px rgba(255,255,255,.2) inset,0 24px 60px -12px rgba(23,96,255,1);}
 html .dm .dm-btn:active{transform:scale(.98);}
@@ -410,6 +411,13 @@ html .dm .dm-btn[disabled]{opacity:.7;cursor:progress;}
 .dm-ticks i.dm-full:after{transform:none;}
 .dm-ticks i.dm-run:after{animation:dmfill var(--t,2.6s) linear forwards;}
 @keyframes dmfill{to{transform:none}}
+.dm-screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#040a1c;}
+.dm-sound{position:absolute;right:3%;bottom:5%;display:inline-flex;align-items:center;gap:9px;height:46px;padding:0 18px 0 14px;border-radius:99px;border:0;cursor:pointer;background:rgba(4,10,28,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font:600 15px/1 var(--body);box-shadow:0 0 0 1px rgba(156,192,255,.45) inset,0 10px 30px rgba(0,0,0,.5);transition:transform .2s var(--ez),background .2s;}
+.dm-sound:hover{transform:translateY(-2px);background:rgba(23,96,255,.85);}
+.dm-sound svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;}
+.dm-sound:before{content:"";position:absolute;inset:0;border-radius:99px;box-shadow:0 0 0 2px #5c8dff;animation:dmring2 2s ease-out infinite;}
+@keyframes dmring2{from{transform:scale(1);opacity:.8}to{transform:scale(1.25,1.5);opacity:0}}
+.dm-sound.dm-live:before{display:none;}
 /* marquee */
 .dm-mq{position:relative;padding:34px 0;border-block:1px solid var(--ln);background:rgba(255,255,255,.015);display:grid;gap:10px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);}
 .dm-row{display:flex;width:max-content;animation:dmmq 38s linear infinite;}
@@ -433,6 +441,15 @@ html .dm .dm-h2{font-family:var(--display);font-weight:600;font-size:clamp(34px,
 .dm-ic svg{width:24px;height:24px;fill:none;stroke:#cfe0ff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
 .dm-c h3{font-family:var(--display);font-size:23px;font-weight:600;letter-spacing:-.025em;color:#fff;margin:22px 0 8px;}
 .dm-c p{font-size:16px;line-height:1.6;color:var(--t2);margin:0;}
+.dm-cards.four{grid-template-columns:repeat(4,1fr);}
+.dm-c.hot{background:linear-gradient(180deg,rgba(23,96,255,.5),rgba(12,32,92,.7));box-shadow:0 0 0 1px rgba(156,192,255,.5) inset,0 30px 80px -30px rgba(23,96,255,.9);}
+.dm-c.hot .dm-ic{background:#fff;box-shadow:0 10px 30px -8px rgba(255,255,255,.6);}.dm-c.hot .dm-ic svg{stroke:#1760ff;}
+.dm-c.hot p{color:#dbe7ff;}
+.dm-sub{margin:64px 0 0;font-size:15px;font-weight:500;color:var(--t3);}
+.dm-topics{list-style:none;padding:0;margin:18px auto 0;max-width:900px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;}
+.dm-topics li{height:44px;padding:0 18px;border-radius:99px;display:flex;align-items:center;font-size:16px;font-weight:500;color:#dfe8fa;background:rgba(255,255,255,.04);box-shadow:0 0 0 1px var(--ln) inset;transition:transform .25s var(--ez),background .25s,box-shadow .25s;}
+.dm-topics li:hover{transform:translateY(-3px);background:rgba(23,96,255,.22);box-shadow:0 0 0 1px rgba(92,141,255,.6) inset;}
+.dm-topics li.ai{background:var(--b);color:#fff;box-shadow:0 10px 30px -8px var(--b);}
 /* steps */
 .dm-how{background:linear-gradient(180deg,transparent,rgba(23,96,255,.07) 50%,transparent);}
 .dm-steps{list-style:none;margin:64px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;position:relative;text-align:center;}
@@ -447,7 +464,10 @@ html .dm .dm-h2{font-family:var(--display);font-weight:600;font-size:clamp(34px,
 .dm-join{padding:130px 0;}
 .dm-split{display:grid;grid-template-columns:1fr minmax(0,500px);gap:64px;align-items:center;text-align:left;}
 .dm-join .dm-h2{margin-left:0;}
-.dm-price{display:flex;align-items:flex-end;gap:16px;margin-top:30px;}
+.dm-free{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px 0 14px;border-radius:99px;margin:28px 0 0;font-size:17px;font-weight:600;color:#fff;background:linear-gradient(90deg,#1760ff,#5c8dff);box-shadow:0 14px 40px -10px #1760ff;}
+.dm-free i{width:9px;height:9px;border-radius:50%;background:#fff;position:relative;}
+.dm-free i:after{content:"";position:absolute;inset:0;border-radius:50%;background:#fff;animation:dmring 2.2s ease-out infinite;}
+.dm-price{display:flex;align-items:flex-end;gap:16px;margin-top:26px;}
 .dm-price b{font-family:var(--display);font-weight:600;font-size:clamp(90px,11vw,150px);line-height:.82;letter-spacing:-.06em;background:linear-gradient(180deg,#fff 30%,#7fa8ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
 .dm-price sup{font-size:.42em;vertical-align:top;position:relative;top:.12em;margin-right:.04em;letter-spacing:0;}
 .dm-price>span{font-size:18px;line-height:1.35;color:var(--t2);padding-bottom:6px;}
@@ -497,8 +517,9 @@ html .dm .dm-card>.dm-btn{width:100%;margin-top:4px;}
 .dm-bar.dm-up{transform:translate(-50%,0);}
 .dm-bar p{margin:0;display:flex;align-items:center;gap:10px;font-size:15px;color:var(--t2);white-space:nowrap;}
 .dm-bar p b{color:#fff;font-weight:600;}
+@media (max-width:1100px){.dm-cards.four{grid-template-columns:repeat(2,1fr);}}
 @media (max-width:960px){
-  .dm-cards{grid-template-columns:1fr;max-width:520px;margin-inline:auto;}
+  .dm-cards,.dm-cards.four{grid-template-columns:1fr;max-width:520px;margin-inline:auto;}
   .dm-split{grid-template-columns:1fr;gap:44px;text-align:center;}
   .dm-join .dm-h2{margin-inline:auto;}
   .dm-price{justify-content:center;text-align:left;}
@@ -526,6 +547,8 @@ html .dm .dm-card>.dm-btn{width:100%;margin-top:4px;}
   .dm-bar p span{display:none;}
   html .dm .dm-btn{height:56px;}
   .dm-blob.b,.dm-blob.c{display:none;}
+  .dm-sound{height:38px;font-size:13px;padding:0 13px 0 10px;right:4%;bottom:7%;}
+  .dm-topics li{height:40px;font-size:15px;padding:0 15px;}
   .dm-qs summary{font-size:18px;padding:20px 54px 20px 20px;}
   .dm-qs details p{padding:0 20px 20px;font-size:16px;}
 }
@@ -563,21 +586,16 @@ html .dm .dm-card>.dm-btn{width:100%;margin-top:4px;}
     <div class="dm-w">
       <p class="dm-chip" data-r><i></i>Opening soon on Skool</p>
       <h1 class="dm-h1" data-words>Dealmakers. <span>The wholesale community by EKON.</span></h1>
-      <p class="dm-lede" data-r style="--d:.35s">A community for real estate wholesalers, run by EKON. Join the waitlist and we'll send your invite when the doors open.</p>
+      <p class="dm-lede" data-r style="--d:.35s">The community that shows wholesalers how to put AI to work. Live calls, launch plans and how to scale, run by EKON.</p>
       <div class="dm-cta" data-r style="--d:.45s">
         <a class="dm-btn" href="#join" data-join><span>Join the waitlist</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <p>Free to join. $25 a month once it opens.</p>
+        <p><b>Free for the first 25 members.</b> $25 a month after that.</p>
       </div>
       <div class="dm-stage" data-r style="--d:.55s" id="dmStage">
         <div class="dm-ring" aria-hidden="true"></div>
         <div class="dm-screen">
-          <div class="dm-scan" aria-hidden="true"></div>
-          <div class="dm-slide" data-s="0"><b class="dm-mark" aria-label="Dealmakers"><span>D</span><span>E</span><span>A</span><span>L</span><span>M</span><span>A</span><span>K</span><span>E</span><span>R</span><span>S</span></b></div>
-          <div class="dm-slide" data-s="1"><small>The wholesale community</small><b>by EKON</b></div>
-          <div class="dm-slide" data-s="2"><small>Opening soon on</small><b>Skool</b></div>
-          <div class="dm-slide" data-s="3"><b class="dm-big">$25</b><small>a month</small></div>
-          <div class="dm-slide" data-s="4"><small>The waitlist is free</small><b>Doors open soon.</b></div>
-          <div class="dm-ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <video id="dmVid" muted loop playsinline preload="metadata" poster="img/dealmakers-poster.webp" aria-label="Dealmakers in 33 seconds"></video>
+          <button type="button" class="dm-sound" id="dmSound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM16 9a4 4 0 0 1 0 6M18.500 6.500a7.500 7.500 0 0 1 0 11"/></svg><span>Tap for sound</span></button>
         </div>
       </div>
     </div>
@@ -588,14 +606,31 @@ html .dm .dm-card>.dm-btn{width:100%;margin-top:4px;}
     <div class="dm-row rev"><span>Homes</span><span>Land</span><span>Sellers</span><span>Buyers</span><span>Deals</span><span>Homes</span><span>Land</span><span>Sellers</span><span>Buyers</span><span>Deals</span><span>Homes</span><span>Land</span><span>Sellers</span><span>Buyers</span><span>Deals</span></div>
   </div>
 
+  <section class="dm-sec dm-in" id="inside">
+    <div class="dm-w">
+      <p class="dm-k" data-r>What's inside</p>
+      <h2 class="dm-h2" data-r>Wholesaling, with AI doing the heavy lifting.</h2>
+      <div class="dm-cards four">
+        <article class="dm-c hot" data-r><i class="dm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.200 5.800L20 11l-5.800 2.200L12 19l-2.200-5.800L4 11l5.800-2.200zM19 3v4M17 5h4"/></svg></i><h3>AI for wholesaling</h3><p>How to put AI to work in your business, step by step.</p></article>
+        <article class="dm-c" data-r style="--d:.08s"><i class="dm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h11v12H4zM15 10l5-3v10l-5-3"/></svg></i><h3>Live calls</h3><p>Get on a call, ask your questions and work through real deals.</p></article>
+        <article class="dm-c" data-r style="--d:.16s"><i class="dm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 10l7-7 7 7"/></svg></i><h3>Launch plans</h3><p>A plan to follow from zero to your first deal.</p></article>
+        <article class="dm-c" data-r style="--d:.24s"><i class="dm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M21 19H3"/></svg></i><h3>Scaling</h3><p>How to grow once the deals keep coming.</p></article>
+      </div>
+      <p class="dm-sub" data-r>What you'll learn</p>
+      <ul class="dm-topics" data-r>
+        <li>Pulling lists</li><li>Talking to sellers</li><li>Qualifying a lead</li><li>Follow-up</li><li>Repair estimates</li><li>Pricing your offer</li><li>Negotiating</li><li>Contracts and paperwork</li><li>Finding cash buyers</li><li>A deal from start to finish</li><li>Building your team</li><li class="ai">AI in every step</li>
+      </ul>
+    </div>
+  </section>
+
   <section class="dm-sec">
     <div class="dm-w">
       <p class="dm-k" data-r>Who it's for</p>
       <h2 class="dm-h2" data-r>Built for people who do deals.</h2>
       <div class="dm-cards">
-        <article class="dm-c" data-r data-tilt><i class="dm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 10l7-7 7 7"/></svg></i><h3>Chasing your first deal</h3><p>You're learning the business and want to be around other wholesalers.</p></article>
-        <article class="dm-c" data-r data-tilt style="--d:.08s"><i class="dm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M21 19H3"/></svg></i><h3>Closing every month</h3><p>You're doing deals and want a room full of people who do the same.</p></article>
-        <article class="dm-c" data-r data-tilt style="--d:.16s"><i class="dm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3zM9 20v-6h6v6"/></svg></i><h3>Homes or land</h3><p>Whatever you wholesale, you're welcome here.</p></article>
+        <article class="dm-c" data-r><i class="dm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 10l7-7 7 7"/></svg></i><h3>Chasing your first deal</h3><p>You're learning the business and want to be around other wholesalers.</p></article>
+        <article class="dm-c" data-r style="--d:.08s"><i class="dm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M21 19H3"/></svg></i><h3>Closing every month</h3><p>You're doing deals and want a room full of people who do the same.</p></article>
+        <article class="dm-c" data-r style="--d:.16s"><i class="dm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3zM9 20v-6h6v6"/></svg></i><h3>Homes or land</h3><p>Whatever you wholesale, you're welcome here.</p></article>
       </div>
     </div>
   </section>
@@ -607,7 +642,7 @@ html .dm .dm-card>.dm-btn{width:100%;margin-top:4px;}
       <ol class="dm-steps" id="dmSteps">
         <li data-r><em>1</em><h3>Join the waitlist</h3><p>Add your name and email below. It takes less than a minute and costs nothing.</p></li>
         <li data-r style="--d:.1s"><em>2</em><h3>Get your invite</h3><p>When the doors open we email it to you, and text you too if you left a number.</p></li>
-        <li data-r style="--d:.2s"><em>3</em><h3>Join on Skool</h3><p>Dealmakers lives on Skool. Membership is $25 a month.</p></li>
+        <li data-r style="--d:.2s"><em>3</em><h3>Join on Skool</h3><p>Dealmakers lives on Skool. The first 25 members get in free. After that it's $25 a month.</p></li>
       </ol>
     </div>
   </section>
@@ -618,8 +653,10 @@ html .dm .dm-card>.dm-btn{width:100%;margin-top:4px;}
       <div class="dm-pitch">
         <p class="dm-k" data-r>The waitlist</p>
         <h2 class="dm-h2" data-r>Get on the list.</h2>
-        <div class="dm-price" data-r><b><sup>$</sup><span id="dmNum">25</span></b><span>a month<br>once it opens</span></div>
+        <p class="dm-free" data-r><i></i>The first 25 members get in free</p>
+        <div class="dm-price" data-r><b><sup>$</sup><span id="dmNum">25</span></b><span>a month<br>after that</span></div>
         <ul class="dm-ticklist" data-r>
+          <li>AI for wholesaling, live calls, launch plans and scaling</li>
           <li>Nothing to pay today</li>
           <li>Your invite comes by email when doors open</li>
           <li>You don't need EKON CRM to join</li>
@@ -650,9 +687,9 @@ html .dm .dm-card>.dm-btn{width:100%;margin-top:4px;}
       <p class="dm-k" data-r>Questions</p>
       <h2 class="dm-h2" data-r>Quick answers.</h2>
       <div class="dm-qs">
-        <details data-r open><summary>What is Dealmakers?</summary><div><p>A community for real estate wholesalers, run by EKON, the team behind EKON CRM.</p></div></details>
+        <details data-r open><summary>What is Dealmakers?</summary><div><p>A community that teaches real estate wholesalers how to put AI to work in their business, with live calls, launch plans and help scaling. It's run by EKON, the team behind EKON CRM.</p></div></details>
         <details data-r><summary>Where is it?</summary><div><p>On Skool. You'll get a link to join when it opens.</p></div></details>
-        <details data-r><summary>What does it cost?</summary><div><p>$25 a month once it opens. Joining the waitlist is free.</p></div></details>
+        <details data-r><summary>What does it cost?</summary><div><p>The first 25 members get in free. After that it's $25 a month. Joining the waitlist is free.</p></div></details>
         <details data-r><summary>Do I need EKON CRM?</summary><div><p>No. Dealmakers is for every wholesaler, not only EKON CRM clients.</p></div></details>
         <details data-r><summary>When does it open?</summary><div><p>Soon. Everyone on the waitlist gets the invite by email when the doors open.</p></div></details>
       </div>
@@ -660,7 +697,7 @@ html .dm .dm-card>.dm-btn{width:100%;margin-top:4px;}
     </div>
   </section>
 
-  <div class="dm-bar" id="dmBar"><p><i></i><b>Dealmakers</b><span>Opening soon on Skool</span></p><a class="dm-btn sm" href="#join" data-join><span>Join the waitlist</span></a></div>
+  <div class="dm-bar" id="dmBar"><p><i></i><b>Dealmakers</b><span>First 25 members get in free</span></p><a class="dm-btn sm" href="#join" data-join><span>Join the waitlist</span></a></div>
 </main>
 <footer class="vfoot"><div class="wrap"><div class="about"><span class="lbl">About EKON</span><p>EKON CRM is an all-in-one CRM for real estate wholesalers. It brings every lead source, texting with Send Blast, calling, pipelines for homes and land, offers, contracts, dispositions and dashboards into one login, and we set it up for you. It&#x27;s built on GoHighLevel and supported by EKON.</p></div>
     <div class="foot"><div><h4>Product</h4><a href="index.html#platform">Platform</a>
@@ -816,18 +853,18 @@ if(!RM&&matchMedia('(pointer:fine)').matches){
     if(c.nodeType===3){var f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(p){if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(' '));return;}
       var w=document.createElement('span');w.className='dm-wd'+(n===0?' first':'');var i=document.createElement('i');i.style.setProperty('--i',n++);i.textContent=p;w.appendChild(i);f.appendChild(w);});c.replaceWith(f);}
     else if(c.nodeType===1)walk(c);});})(h);
-  // the stage: five title cards on a loop, with a bar for each
+  // the stage: the 30-second video. It plays without sound while it is on screen; the button starts it over with sound.
   (function(){
-    var st=$('dmStage'),slides=[].slice.call(st.querySelectorAll('.dm-slide')),ticks=[].slice.call(st.querySelectorAll('.dm-ticks i'));
-    var T=[3200,2600,2600,2600,3000],cur=-1,timer=0,seen=false;
-    function go(i){
-      slides.forEach(function(s,k){s.classList.toggle('dm-out',k===cur&&k!==i);s.classList.toggle('dm-cur',k===i);});
-      ticks.forEach(function(t,k){t.classList.remove('dm-run');t.classList.toggle('dm-full',k<i);});
-      void st.offsetWidth;ticks[i].style.setProperty('--t',T[i]+'ms');ticks[i].classList.add('dm-run');
-      cur=i;clearTimeout(timer);timer=setTimeout(function(){if(seen)go((cur+1)%slides.length);},T[i]);
-    }
-    if(!('IntersectionObserver' in window)){seen=true;return go(0);}
-    new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v&&!seen){seen=true;go(cur<0?0:cur);}else if(!v){seen=false;clearTimeout(timer);}},{threshold:.25}).observe(st);
+    var st=$('dmStage'),v=$('dmVid'),btn=$('dmSound'),label=btn.querySelector('span');
+    var small=matchMedia('(max-width:760px)').matches||(navigator.connection&&navigator.connection.saveData)||(navigator.deviceMemory&&navigator.deviceMemory<=4);
+    var loaded=false;function load(){if(loaded)return;loaded=true;v.src=small?'img/dealmakers-720.mp4':'img/dealmakers.mp4';}
+    function play(){var p=v.play();if(p&&p.catch)p.catch(function(){});}
+    if('IntersectionObserver' in window)new IntersectionObserver(function(es){if(es[0].isIntersecting){load();play();}else if(loaded)v.pause();},{threshold:.2}).observe(st);
+    else{load();play();}
+    btn.addEventListener('click',function(){load();
+      if(v.muted){v.muted=false;v.loop=false;v.currentTime=0;play();label.textContent='Mute';btn.classList.add('dm-live');}
+      else{v.muted=true;label.textContent='Tap for sound';btn.classList.remove('dm-live');}});
+    v.addEventListener('ended',function(){v.muted=true;v.loop=true;label.textContent='Watch again with sound';btn.classList.remove('dm-live');play();});
   })();
   // slow drifting points behind the hero
   (function(){
